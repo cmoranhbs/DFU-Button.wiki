@@ -20,7 +20,8 @@
 
 | Page | What's in it |
 |---|---|
-| [Installation](Installation) | Requirements, installing, the one-time helper approval, updating, uninstalling |
+| [Installation](Installation) | Requirements, installing, the one-time helper approval, updating |
+| [Uninstalling](Uninstalling) | Copy-paste Terminal command, removing the helper, leftover Login Items |
 | [Usage](Usage) | Every window state, finding the DFU port, leaving DFU, Mac vs iPad |
 | [Troubleshooting](Troubleshooting) | Each error message and how to fix it |
 | [FAQ](FAQ) | Short answers to common questions |

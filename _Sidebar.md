@@ -2,6 +2,7 @@
 
 **Using DFU Button**
 - [Installation](Installation)
+- [Uninstalling](Uninstalling)
 - [Usage](Usage)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)

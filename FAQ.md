@@ -33,5 +33,8 @@ No. `launchd` starts it on demand, and it quits after 20 seconds of inactivity.
 **Is my data sent anywhere?**
 No. The app makes no network connections. The only exceptions are the **Get Apple Configurator** link, which opens the App Store, and the DFU-port help link, which opens Apple's support site.
 
+**How do I uninstall it?**
+See [Uninstalling](Uninstalling). It has a one-line Terminal command.
+
 **Can I script it?**
 Yes. See [Command-Line Helper](Command-Line-Helper).

@@ -39,13 +39,4 @@ Download the new DMG and drag the new app over the old one in Applications, choo
 
 ## Uninstalling
 
-1. In DFU Button, choose **DFU Button → Remove Privileged Helper…** from the menu bar, and confirm.
-2. Quit the app and move `/Applications/DFU Button.app` to the Trash.
-
-If you already deleted the app without removing the helper, switch off or remove its entry in **Login Items & Extensions**. macOS also drops entries for apps that no longer exist over time.
-
-To check what macOS has registered, run this (it needs an administrator password):
-
-```bash
-sudo sfltool dumpbtm | grep -B2 -A8 DFUButton
-```
+See [Uninstalling](Uninstalling). It has a copy-paste Terminal command, plus how to remove the helper from Login Items cleanly.
