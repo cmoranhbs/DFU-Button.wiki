@@ -1,0 +1,37 @@
+# FAQ
+
+**What is DFU mode?**
+Device Firmware Update mode is the lowest-level recovery state of an Apple Silicon Mac or iPad. The device's boot ROM waits for a host to send it firmware. Apple Configurator uses it to **revive** (reinstall firmware, keeping data) or **restore** (erase and reinstall) a device that won't boot or is stuck.
+
+**Why not just use the key combination?**
+On a Mac, entering DFU by hand means holding a specific set of keys for a precise number of seconds, and it differs between laptops and desktops. DFU Button sends the same request electronically, so it works the first time.
+
+**Does it erase anything?**
+No. Entering DFU mode changes nothing on the device. What happens next is up to you in Apple Configurator.
+
+**Can I get the device out of DFU without restoring it?**
+Yes. Click **Exit DFU and Restart**. You can also do it by hand. On a Mac, hold the power button for about 10 seconds, then press it again to start up. On an iPad, press and release **Volume Up**, then **Volume Down**, then hold the **top button** until the Apple logo appears.
+
+**Does it work with Intel Macs?**
+No. The host has to be an Apple Silicon Mac, and Intel targets (including T2 Macs) aren't supported.
+
+**Which iPads work?**
+iPads with a USB-C port. It has been tested on an iPad Pro (A12X/A12Z). Newer USB-C iPads use the same mechanism and are expected to work.
+
+**Do I need Apple Configurator?**
+Only for what comes after DFU (revive/restore). DFU Button itself only gets the device into, or out of, DFU mode.
+
+**Does it need an internet connection?**
+No. Apple Configurator needs one to download firmware.
+
+**Why does it need a background helper?**
+Talking to the USB-C port controller requires root. A helper approved once by you, then confirmed with Touch ID on each press, is the macOS-native way to do that. It's safer and less intrusive than asking for an administrator password every time. See [Security](Security).
+
+**Is the helper always running?**
+No. `launchd` starts it on demand, and it quits after 20 seconds of inactivity.
+
+**Is my data sent anywhere?**
+No. The app makes no network connections. The only exceptions are the **Get Apple Configurator** link, which opens the App Store, and the DFU-port help link, which opens Apple's support site.
+
+**Can I script it?**
+Yes. See [Command-Line Helper](Command-Line-Helper).

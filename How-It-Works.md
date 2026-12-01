@@ -1,0 +1,77 @@
+# How It Works
+
+## Overview
+
+```
+DFU Button.app ──XPC──▶ dfu-daemon (root, launchd)
+                              │  AppleHPMLib IOKit plug-in
+                              ▼
+                     this Mac's USB-C port controller
+                              │  USB-PD vendor message on the cable
+                              ▼
+                     target's port controller ──▶ target reboots into DFU
+```
+
+Every Apple Silicon Mac and USB-C iPad has a USB-C **port controller** that handles USB Power Delivery (USB-PD). USB-PD lets the two ends of a cable exchange **Vendor Defined Messages (VDMs)**. Apple's port controllers accept a few Apple-specific VDMs, including "reboot" and "reboot into DFU". They act on these in their own firmware, whatever the main processor is doing.
+
+DFU Button asks **this** Mac's port controller to send that VDM down the cable. This is the technique pioneered by [macvdmtool](https://github.com/AsahiLinux/macvdmtool) (Asahi Linux), based on [ThunderboltPatcher](https://github.com/osy/ThunderboltPatcher) (osy86). DFU Button's helper code is a C port of macvdmtool's DFU path.
+
+## The port controller interface
+
+macOS publishes each port controller as an IOKit service of class `AppleHPM`, with an `RID` (port index). Each one exposes the private user-client plug-in `AppleHPMLib` from `/System/Library/Extensions/AppleHPM.kext`:
+
+| | |
+|---|---|
+| Plug-in type UUID | `12A1DCCF-CF7A-4775-BEE5-9C4319F4CD2B` |
+| Interface UUID | `C13ACDD9-209E-4B01-B7BE-E05CD883C7B1` |
+| Methods used | `Read(chip, reg, buf, len)`, `Write(chip, reg, buf, len)`, `Command(chip, fourCC)` |
+
+Registers and commands used:
+
+| Register | Use |
+|---|---|
+| `0x03` | Firmware mode, 4 ASCII characters (`APP `, `DBMa`, …) |
+| `0x09` | Command data in, and result out (low 4 bits: 0 = success) |
+| `0x3F` | Connection status: bit 0 = connected, bit 1 = this Mac is the power sink |
+| `0x4D` | Last received VDM: `[sequence][header][data…]` |
+
+| Command | Use |
+|---|---|
+| `LOCK` | Unlock with a 4-byte key: the first four characters of the Mac's board name (e.g. `J314` from `J314AP`) |
+| `Gaid` | Reset, used if the first unlock fails |
+| `DBMa` | Enter (`01`) or leave (`00`) debug mode, which is needed to send VDMs |
+| `VDMs` | Send a VDM: `[0x30 | word count][words…]` |
+
+## The sequence
+
+1. **Pick the port.** List every `AppleHPM` controller, and keep USB-C ports, never MagSafe, whose partner speaks Apple's VDM protocol (an `IOPortTransportProtocolAppleUVDM` node is published for it). Prefer `RID 0`, then the others, and require the connection bit in register `0x3F`.
+2. **Unlock** with `LOCK`, falling back to `Gaid` and a second `LOCK`.
+3. **Enter debug mode** with `DBMa 01`, then confirm register `0x03` reads `DBMa`.
+4. **Send the VDM** with `VDMs`:
+
+   | Request | Words |
+   |---|---|
+   | DFU | `05AC8012 00000106 80010000` |
+   | Reboot | `05AC8012 00000105 80000000` |
+
+   `05AC` is Apple's USB vendor ID, and `8012` marks a structured Apple VDM.
+5. **Wait for the acknowledgement.** Poll register `0x4D` for up to 1 second, until the sequence byte changes. The reply header must equal the request header with bit `0x40` set (`05AC8052`, "ACK").
+6. **Leave debug mode** with `DBMa 00`. This always runs, even after an error. SIGINT, SIGTERM and SIGHUP are blocked between steps 3 and 6, so an interrupted run can't leave the controller stuck in debug mode.
+
+## Device detection (no root needed)
+
+The app works out what's connected without root, every 1.5 seconds:
+
+- **Which port, and what's on it.** `dfu-helper detect` walks the IOKit registry under each port controller. It reports the port name (`Port-USB-C@1`) and the partner's product name, read from the `AppleUVDM` node's `Product` property (for example `iPad`).
+- **iPad on USB.** It looks for an Apple (`idVendor 0x05AC`) `IOUSBHostDevice` whose `USB Product Name` is `iPad`. The app filters in code, because IOKit's USB matching ignores the vendor ID unless a product ID is given too.
+- **Already in DFU.** It looks for USB device `05AC:1227` ("Apple Mobile Device (DFU Mode)"). Its serial number string carries the chip ID, e.g. `CPID:8103 … ECID:…`. The app shows only the CPID.
+
+## Process layout
+
+| Component | Runs as | Role |
+|---|---|---|
+| `DFU Button` (SwiftUI) | you | UI, detection, Touch ID, registering the helper, XPC client |
+| `dfu-daemon` | root, via launchd | XPC service. It links the hardware code in-process and accepts only `dfu` and `reboot`. |
+| `dfu-helper` | you (or root via `sudo`) | Command-line tool: `detect` for the app, plus `status`, `dfu` and `reboot` for manual use. In ad-hoc builds, the app also runs it as root through the admin-password fallback. |
+
+See [Security](Security) for how these pieces trust each other.

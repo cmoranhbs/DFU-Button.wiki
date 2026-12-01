@@ -1,0 +1,95 @@
+# Troubleshooting
+
+Messages are listed as they appear in the app, or in Terminal when you run [`dfu-helper`](Command-Line-Helper).
+
+## No Apple device found
+
+> *No Apple device found on any USB-C port. Connect the target Mac's DFU port (or the iPad's USB-C port) with a USB-C cable and try again.*
+
+The status line also reads **No device connected**.
+
+- **Connect directly.** The DFU message is a USB Power Delivery message between the two ends of one cable. A hub, dock or display in between ends that conversation, so the message never reaches the target.
+- **Try a different cable.** Some very cheap or damaged cables don't carry the USB-PD signal properly.
+- **Wake or charge the target.** A Mac with a completely flat battery may need a few minutes on power first.
+- **MagSafe doesn't work.** Only USB-C ports are used.
+
+## No reply from the connected device
+
+> *No reply from the connected device. Is it an Apple Silicon Mac (on its DFU port) or a USB-C iPad?*
+
+The message reached the target's port controller, but the controller didn't acknowledge it.
+
+- **Mac target on the wrong port.** Only the [DFU port](https://support.apple.com/en-us/120694) accepts the request. Move the cable and try again.
+- **The target isn't supported.** Only Apple Silicon Macs and USB-C iPads are supported. Intel Macs (including T2 models), Lightning devices and non-Apple devices aren't.
+
+## Target rejected the request
+
+> *Target rejected the request (reply 0x…).*
+
+The target replied with something other than an acknowledgement. Try again; if it keeps happening, restart the target normally, then retry. Please [open an issue](https://github.com/cmoranhbs/DFU-Button/issues) with the reply code and the target model.
+
+## Could not unlock / enter debug mode on the port controller
+
+> *Could not unlock the USB-C port controller.* / *Could not enter debug mode on the port controller.*
+
+This Mac's own port controller refused the request.
+- Unplug the cable, wait a few seconds, and try again.
+- Restart this Mac.
+- If it still fails after a macOS update, Apple may have changed the private interface. Please open an issue with your macOS version.
+
+## The setup message won't go away
+
+> *One-time setup: allow DFU Button in System Settings → General → Login Items…*
+
+- Make sure **DFU Button** is switched **on** under **Allow in the Background**. The app checks again every 1.5 seconds.
+- If you can't find it, choose **DFU Button → Remove Privileged Helper…**, quit, reopen the app, and press **DFU** again. That registers the helper again.
+- Managed Macs: your organization's MDM can block or pre-approve background items with a *Service Management – Managed Login Items* payload. Ask your admin to allow bundle ID `io.github.cmoranhbs.DFUButton` and its team ID. To read the team ID, run `codesign -dv "/Applications/DFU Button.app" 2>&1 | grep TeamIdentifier`.
+
+## Couldn't reach the privileged helper
+
+> *Couldn't reach the privileged helper. Check that DFU Button is allowed in System Settings → General → Login Items, then try again.*
+
+- Check the Login Items setting (see above).
+- Check that you're running the copy in `/Applications`.
+- Check that launchd knows about the helper:
+
+  ```bash
+  launchctl print system/io.github.cmoranhbs.DFUButton.daemon | head -20
+  ```
+
+- Remove the helper from the menu bar, then press **DFU** to register it again.
+
+## No Touch ID prompt, or it asks for a password
+
+- If Touch ID isn't available (for example, a closed laptop with an external keyboard that has no Touch ID), macOS asks for your account password instead. That's expected.
+- **Cancelled** means the prompt was dismissed. Nothing was sent.
+
+## The app asks for an administrator password every time
+
+You're running an **ad-hoc build**, from `./build.sh` without a Developer ID. Those builds can't use the background helper, so they fall back to an administrator prompt. Install the release DMG instead, or see [Building from Source](Building-from-Source#signed-builds).
+
+## Duplicate entries in Login Items
+
+Running the app from more than one location (for example, a development build and `/Applications`) registers one entry for each. Remove the helper from the copy you don't use, then delete that copy. To see what's registered:
+
+```bash
+sudo sfltool dumpbtm | grep -B2 -A8 DFUButton
+```
+
+Avoid `sfltool resetbtm`: it resets background-item approvals for **every** app on the Mac.
+
+## Collecting details for a bug report
+
+```bash
+"/Applications/DFU Button.app/Contents/MacOS/dfu-helper" detect
+```
+
+```bash
+sudo "/Applications/DFU Button.app/Contents/MacOS/dfu-helper" status
+```
+
+```bash
+sw_vers; sysctl -n machdep.cpu.brand_string
+```
+
+Include the output, the target model, and the exact message the app shows.
