@@ -5,7 +5,7 @@
 **DFU Button** is a one-button macOS app. It restarts a USB-C-connected **Apple Silicon Mac** or **USB-C iPad** in **DFU (Device Firmware Update) mode**, ready for Apple Configurator to revive or restore it. You don't need key combinations, a stopwatch or a second person.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cmoranhbs/DFU-Button/main/docs/main-window.png" width="380" alt="Main window with an iPad connected">
+  <img src="https://raw.githubusercontent.com/cmoranhbs/DFU-Button/main/docs/main-window.png" width="380" alt="Main window with a Mac connected">
   <img src="https://raw.githubusercontent.com/cmoranhbs/DFU-Button/main/docs/dfu-panel.png" width="380" alt="DFU panel">
 </p>
 
