@@ -15,6 +15,9 @@ Yes. Click **Exit DFU and Restart**. You can also do it by hand. On a Mac, hold 
 **Does it work with Intel Macs?**
 No. The host has to be an Apple Silicon Mac, and Intel targets (including T2 Macs) aren't supported.
 
+**What about the Studio Display or Pro Display XDR?**
+They're not supported. The app lists them by name, marks them **Not supported**, and never sends them a DFU request.
+
 **Which iPads work?**
 iPads with a USB-C port. It has been tested on an iPad Pro (A12X/A12Z). Newer USB-C iPads use the same mechanism and are expected to work.
 

@@ -13,6 +13,18 @@ The status line also reads **No device connected**.
 - **Wake or charge the target.** A Mac with a completely flat battery may need a few minutes on power first.
 - **MagSafe doesn't work.** Only USB-C ports are used.
 
+## Not supported
+
+> *The Studio Display is an accessory, and accessories can't be put into DFU mode.* / *… isn't an Apple Silicon Mac or iPad …*
+
+The device row shows **Not supported**, and the **DFU** button is greyed out. That's intentional: DFU Button only sends the request to Apple Silicon Macs and USB-C iPads. Displays, adapters, docks and non-Apple devices are listed so you can see what's connected, but they're never sent a DFU request. See [Supported devices](Usage#supported-devices).
+
+If a **Mac or iPad** shows as not supported, please [open an issue](https://github.com/cmoranhbs/DFU-Button/issues) with the output of this command:
+
+```bash
+"/Applications/DFU Button.app/Contents/MacOS/dfu-helper" status
+```
+
 ## No reply from the connected device
 
 > *No reply from the connected device. Is it an Apple Silicon Mac (on its DFU port) or a USB-C iPad?*

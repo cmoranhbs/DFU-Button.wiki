@@ -44,7 +44,7 @@ Registers and commands used:
 
 ## The sequence
 
-1. **Pick the port.** List every `AppleHPM` controller, and keep USB-C ports, never MagSafe, whose partner speaks Apple's VDM protocol (an `IOPortTransportProtocolAppleUVDM` node is published for it). Prefer `RID 0`, then the others, and require the connection bit in register `0x3F`.
+1. **Pick the port.** List every `AppleHPM` controller, and keep USB-C ports, never MagSafe, whose partner is a **supported** device (see [Device detection](#device-detection-no-root-needed)). Prefer `RID 0`, then the others, and require the connection bit in register `0x3F`.
 2. **Unlock** with `LOCK`, falling back to `Gaid` and a second `LOCK`.
 3. **Enter debug mode** with `DBMa 01`, then confirm register `0x03` reads `DBMa`.
 4. **Send the VDM** with `VDMs`:
@@ -63,6 +63,7 @@ Registers and commands used:
 The app works out what's connected without root, every 1.5 seconds:
 
 - **Which port, and what's on it.** `dfu-helper detect` walks the IOKit registry under each port controller. It reports the port name (`Port-USB-C@1`) and the partner's product name, read from the `AppleUVDM` node's `Product` property (for example `iPad`).
+- **Every device, named and classified.** `dfu-helper list` gives each port's device a name. It uses the `AppleUVDM` product name if there is one, then the Thunderbolt/USB4 `Device Model Name` (e.g. `Studio Display`), then a generic "Apple device" or "USB-C device". A device is **supported** only if it speaks Apple's VDM protocol **and** its USB-PD Discover Identity header has bit 31 ("USB communications capable as host") set. Macs and iPads have it; displays, adapters and docks don't. As a backstop, names containing Display, Adapter, Dock, Hub or Cable are also treated as unsupported. The root helper enforces this too: `dfu` only ever targets a supported device. `reboot` prefers supported devices, but can also restart other Apple devices, so a device in DFU can always be brought back.
 - **iPad on USB.** It looks for an Apple (`idVendor 0x05AC`) `IOUSBHostDevice` whose `USB Product Name` is `iPad`. The app filters in code, because IOKit's USB matching ignores the vendor ID unless a product ID is given too.
 - **Already in DFU.** It looks for USB device `05AC:1227` ("Apple Mobile Device (DFU Mode)"). Its serial number string carries the chip ID, e.g. `CPID:8103 … ECID:…`. The app shows only the CPID.
 

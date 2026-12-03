@@ -8,10 +8,19 @@ H="/Applications/DFU Button.app/Contents/MacOS/dfu-helper"
 
 | Command | Root? | What it does |
 |---|---|---|
-| `"$H" detect` | no | Prints `OK: <port>\|<product>` for the Apple device in use, e.g. `OK: Port-USB-C@1\|iPad`. The product part may be empty. Exit code 0 if a device is found. |
-| `"$H" status` | for details | Lists every port controller, with its RID, port name, connection state and firmware mode. Without root, the connection details show `(run as root)`. |
-| `sudo "$H" dfu` | yes | Restarts the connected target in DFU mode |
+| `"$H" list` | no | Lists every device on a USB-C port: `DEV: <port>\|<name>\|supported\|unsupported\|<reason>\|target`, then `OK: <count>`. `target` marks the device `dfu` would use. |
+| `"$H" detect` | no | Prints `OK: <port>\|<name>` for the device `dfu` would use, e.g. `OK: Port-USB-C@1\|iPad`. If only unsupported devices are connected, it prints `ERR: Studio Display on Port-USB-C@2 is not supported: …`. Exit code 0 if a supported device is found. |
+| `"$H" status` | for details | Lists every port controller, with its RID, port name, connection state, firmware mode, and the connected device's name, PD vendor ID and USB-host bit. Without root, the connection details show `(run as root)`. |
+| `sudo "$H" dfu` | yes | Restarts the connected target in DFU mode. It refuses unsupported devices. |
 | `sudo "$H" reboot` | yes | Restarts the connected target normally, for example to leave DFU mode |
+
+Example `list` output with an iPad and a Studio Display attached:
+
+```
+DEV: Port-USB-C@1|iPad|supported||target
+DEV: Port-USB-C@2|Studio Display|unsupported|accessories can't be put into DFU mode|
+OK: 2
+```
 
 ## Output format
 

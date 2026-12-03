@@ -4,13 +4,18 @@
 
 DFU Button checks every 1.5 seconds what's attached to this Mac's USB-C ports, and updates the window to match.
 
-| Status line | Meaning |
+The top of the window lists **every device on a USB-C port**, by name, one row each:
+
+| Row | Meaning |
 |---|---|
-| ⚪ **No device connected** | No Apple device on any USB-C port. The text below assumes you're connecting a Mac. |
-| 🟢 **Mac connected on Port-USB-C@N** | An Apple Silicon Mac is attached. |
-| 🟢 **iPad connected on Port-USB-C@N** | An iPad is attached. |
-| 🟢 **Apple device connected on Port-USB-C@N** | An Apple device is attached, but it couldn't be identified. It's treated as a Mac. |
+| ⚪ **No device connected** | Nothing on any USB-C port. The text below assumes you're connecting a Mac. |
+| 🟢 **MacBook Pro** on Port-USB-C@1 | A supported device. The **DFU** button will restart it in DFU mode. |
+| 🟢 **Apple device** on Port-USB-C@1 | A supported Apple device that didn't report a name. It's treated as a Mac. |
+| 🟠 **Studio Display** on Port-USB-C@2 · `Not supported` | Connected but **not supported**: displays, adapters, docks and non-Apple devices. The window says why, and it never sends them a DFU request. |
+| 🟢 … · `DFU target` | Shown when more than one supported device is connected, marking the one the button will use (the first USB-C port wins). |
 | 🟢 **iPad / Mac / Device in DFU mode (chip XXXX)** | A device is already in DFU mode. The window switches to the DFU panel. |
+
+If no supported device is connected, the **DFU** button is greyed out.
 
 <p align="center"><img src="https://raw.githubusercontent.com/cmoranhbs/DFU-Button/main/docs/main-window.png" width="380" alt="Main window"></p>
 
@@ -33,19 +38,50 @@ When a device is in DFU mode (USB ID `05AC:1227`, "Apple Mobile Device (DFU Mode
 
 The status line shows the chip ID from the device's DFU USB serial number, for example `chip 8027` for A12X/A12Z or `chip 8103` for M1.
 
+## Supported devices
+
+| Device | DFU Button |
+|---|---|
+| **Mac with Apple silicon** (any M-series model, including MacBook Neo) | ✅ Supported, using its [DFU port](#finding-the-dfu-port) |
+| **iPad with USB-C** | ✅ Supported, tested on iPad Pro (A12X/A12Z) |
+| **Mac with Intel and T2 chip** | ❌ Not supported. It has a DFU port, but needs Apple Configurator's manual key sequence. |
+| **Studio Display, Pro Display XDR, adapters, docks, hubs** | ❌ Not supported. Listed as *Not supported* in the window. |
+| **Non-Apple devices** | ❌ Not supported |
+
+The app decides from what each device reports about itself. Supported devices speak Apple's USB-C protocol **and** can act as a USB host. Displays, adapters and docks are USB devices only.
+
 ## Finding the DFU port
 
-**Macs only accept the DFU message on one specific USB-C port.** Which one depends on the model; Apple lists them in [Identify the DFU port on Mac](https://support.apple.com/en-us/120694). When the target is a Mac, the app links to this page at the bottom of the window.
+**Macs only accept the DFU message on one specific USB-C port.** Plug the cable into the target Mac's DFU port, listed below. Only a Mac with Apple silicon or the Apple T2 Security Chip has one, and it looks the same as the other USB-C ports.
+
+| Mac | DFU port |
+|---|---|
+| **MacBook Neo** (all models) | Leftmost USB-C port, facing the left side |
+| **MacBook Pro 14-inch with M4, M5 or M6** (not Pro or Max) | Rightmost USB-C port, facing the left side |
+| **MacBook Pro**, all other Apple silicon models | Leftmost USB-C port, facing the left side |
+| **MacBook Pro** with T2 chip | Rightmost USB-C port, facing the left side |
+| **MacBook Air**, Apple silicon, introduced 2025 or later | Rightmost USB-C port, facing the left side |
+| **MacBook Air**, earlier Apple silicon models | Leftmost USB-C port, facing the left side |
+| **MacBook Air** with T2 chip | Rightmost USB-C port, facing the left side |
+| **iMac** (all models) | Rightmost USB-C port, facing the back |
+| **Mac mini**, Apple silicon, introduced 2025 or later | Middle USB-C port, facing the back |
+| **Mac mini**, earlier Apple silicon models | Leftmost USB-C port, facing the back |
+| **Mac mini** with T2 chip | Rightmost USB-C port, facing the back |
+| **Mac Studio** (all models) | Rightmost USB-C port, facing the back |
+| **Mac Pro**, tower | On top, the USB-C port farthest from the power button |
+| **Mac Pro**, rack | On the front, the USB-C port closest to the power button |
+
+Source: Apple, [How to identify the DFU port on Mac](https://support.apple.com/en-us/120694), last checked December 2026. Apple updates this page when new Macs ship, so check it for models newer than this table. The app's **Which port is the DFU port?** link opens it.
 
 **iPads** have a single USB-C port, so use that.
 
-On **this** Mac (the host), any USB-C port works, as long as the cable goes **directly** to the target.
+On **this** Mac (the host), any USB-C port works, as long as the cable goes **directly** to the target. No hub, dock or display in between.
 
 ## Mac or iPad?
 
 The app identifies the target automatically:
 
-1. The USB-C port controller reports a product name for the partner device. If it contains "iPad", the target is an iPad; if it contains "Mac", it's a Mac.
+1. The USB-C port controller reports a product name for the partner device, or the Thunderbolt layer does. If it contains "iPad", the target is an iPad; if it contains "Mac", it's a Mac.
 2. A normally booted iPad also appears on USB as a device named **iPad**. Macs connected to each other don't appear on USB this way.
 3. If neither check gives an answer, the app assumes a Mac.
 
