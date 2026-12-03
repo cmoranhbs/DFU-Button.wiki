@@ -13,7 +13,7 @@
 ## Install
 
 1. Download `DFU-Button-<version>.dmg` from the [latest release](https://github.com/cmoranhbs/DFU-Button/releases/latest).
-2. Open the DMG and drag **DFU Button** onto the **Applications** shortcut.
+2. Open the DMG and drag **DFU Button** onto the **Applications** shortcut. The DMG's **Licenses** folder has the license texts; you don't need to copy it anywhere.
 3. Eject the DMG and launch **DFU Button** from Applications.
 
 The app and the DMG are signed with a Developer ID, **notarized by Apple** and **stapled**, so Gatekeeper opens them without warnings, even offline.

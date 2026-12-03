@@ -22,7 +22,7 @@ open "build/DFU Button.app"
 |---|---|---|
 | `SIGN_IDENTITY` | `-` (ad-hoc) | Code-signing identity, e.g. `Developer ID Application: Name (TEAMID)` |
 | `BUNDLE_ID` | `local.dfubutton` | App bundle ID. The helper becomes `<id>.helper` and the daemon `<id>.daemon`. |
-| `VERSION` | `1.1` | `CFBundleShortVersionString` and `CFBundleVersion` |
+| `VERSION` | `1.3.1` | `CFBundleShortVersionString` and `CFBundleVersion` |
 | `TEAM_ID` | from `SIGN_IDENTITY` | Override, for compile-testing the daemon without a certificate |
 
 ### Ad-hoc builds
@@ -52,6 +52,7 @@ The team ID is taken from the identity name. It's built into both code-signing r
 | `tools/make-icon.swift` | Renders `App/AppIcon.icns` and `docs/icon.png` |
 | `build.sh` | Builds and signs `build/DFU Button.app` |
 | `release.sh` | Signs, notarizes and staples the app and DMG (see [Releasing](Releasing)) |
+| `LICENSE`, `helper/LICENSE-APACHE-2.0` | MIT for the project, Apache-2.0 for `helper/dfu-helper.c`. `build.sh` copies both into the app's `Contents/Resources`, and `release.sh` adds them to the DMG's **Licenses** folder. |
 | `docs/` | README images |
 
 Generated during the build (and ignored by git): `build/gen/BuildConfig.swift` (helper hash, team ID, daemon label) and `build/gen/daemon-config.h` (daemon label, client requirement).

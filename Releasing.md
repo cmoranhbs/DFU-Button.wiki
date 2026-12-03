@@ -43,13 +43,13 @@ gh auth login --hostname github.com --git-protocol https --web
 1. Bump the version and build everything:
 
    ```bash
-   VERSION=1.2 ./release.sh
+   VERSION=1.4 ./release.sh
    ```
 
    `release.sh`:
    - builds with the first Developer ID Application identity in the keychain, with the hardened runtime and secure timestamps;
    - notarizes the app (zip → `notarytool submit --wait`) and **staples** it;
-   - packages a drag-to-Applications DMG, then signs, notarizes and staples that too;
+   - packages a drag-to-Applications DMG with a **Licenses** folder (MIT and Apache-2.0), then signs, notarizes and staples that too;
    - verifies both with `spctl` and `stapler validate`, and prints the DMG's SHA-256.
 
    It reads these environment variables: `SIGN_IDENTITY`, `NOTARY_PROFILE` (default `DFUButton`), `BUNDLE_ID` (default `io.github.cmoranhbs.DFUButton`), `DEVELOPER_DIR` (default `/Applications/Xcode.app/Contents/Developer`).
@@ -57,7 +57,7 @@ gh auth login --hostname github.com --git-protocol https --web
 2. Commit and push any changes, then publish:
 
    ```bash
-   gh release create v1.2 build/DFU-Button-1.2.dmg --target main --title "DFU Button 1.2" --notes-file notes.md
+   gh release create v1.4 build/DFU-Button-1.4.dmg --target main --title "DFU Button 1.4" --notes-file notes.md
    ```
 
    Use `--target main` or a full commit hash. GitHub rejects short hashes.
@@ -65,7 +65,7 @@ gh auth login --hostname github.com --git-protocol https --web
 3. Check the published download:
 
    ```bash
-   curl -sSL -o /tmp/dl.dmg https://github.com/cmoranhbs/DFU-Button/releases/latest/download/DFU-Button-1.2.dmg && shasum -a 256 /tmp/dl.dmg && spctl -a -t open --context context:primary-signature -v /tmp/dl.dmg
+   curl -sSL -o /tmp/dl.dmg https://github.com/cmoranhbs/DFU-Button/releases/latest/download/DFU-Button-1.4.dmg && shasum -a 256 /tmp/dl.dmg && spctl -a -t open --context context:primary-signature -v /tmp/dl.dmg
    ```
 
 ## If notarization fails

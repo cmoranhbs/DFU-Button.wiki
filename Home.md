@@ -36,5 +36,10 @@
 - **Host:** Apple Silicon Mac, macOS 14 or later. Developed and tested on macOS 27.
 - **Targets tested:** Apple Silicon Macs and a USB-C iPad Pro (A12X/A12Z).
 - It relies on a **private Apple interface**, the same one [macvdmtool](https://github.com/AsahiLinux/macvdmtool) uses, so a future macOS update could break it.
+- **Current version:** [1.3.1](https://github.com/cmoranhbs/DFU-Button/releases/latest). Its changes from 1.3 are packaging only: the license texts are included in the download.
+
+## License
+
+DFU Button is MIT-licensed, except `helper/dfu-helper.c`, which is adapted from macvdmtool and ThunderboltPatcher and stays under Apache-2.0. Both license texts come with the download, in the DMG's **Licenses** folder and inside the app at `DFU Button.app/Contents/Resources`.
 
 DFU Button is not affiliated with Apple.
