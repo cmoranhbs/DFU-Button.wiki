@@ -16,7 +16,7 @@ Yes. Click **Exit DFU and Restart**. You can also do it by hand. On a Mac, hold 
 No. The host has to be an Apple Silicon Mac, and Intel targets (including T2 Macs) aren't supported.
 
 **What about the Studio Display or Pro Display XDR?**
-They're not supported. The app lists them by name, marks them **Not supported**, and never sends them a DFU request.
+They're not supported. The app lists them by name, marks them **Not supported**, and never sends them a DFU request. Apple doesn't document a DFU-and-Configurator restore for displays. A Studio Display recovers its firmware in its own way, and when one is connected the app links to Apple's instructions: [If an error occurred while updating your Apple Studio Display](https://support.apple.com/display/restore).
 
 **Which iPads work?**
 iPads with a USB-C port. It has been tested on an iPad Pro (A12X/A12Z). Newer USB-C iPads use the same mechanism and are expected to work.

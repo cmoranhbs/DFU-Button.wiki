@@ -45,7 +45,8 @@ The status line shows the chip ID from the device's DFU USB serial number, for e
 | **Mac with Apple silicon** (any M-series model, including MacBook Neo) | ✅ Supported, using its [DFU port](#finding-the-dfu-port) |
 | **iPad with USB-C** | ✅ Supported, tested on iPad Pro (A12X/A12Z) |
 | **Mac with Intel and T2 chip** | ❌ Not supported. It has a DFU port, but needs Apple Configurator's manual key sequence. |
-| **Studio Display, Pro Display XDR, adapters, docks, hubs** | ❌ Not supported. Listed as *Not supported* in the window. |
+| **Studio Display** | ❌ Not supported. Listed as *Not supported*, and the window links to Apple's [Studio Display firmware instructions](https://support.apple.com/display/restore). |
+| **Pro Display XDR, adapters, docks, hubs** | ❌ Not supported. Listed as *Not supported* in the window. |
 | **Non-Apple devices** | ❌ Not supported |
 
 The app decides from what each device reports about itself. Supported devices speak Apple's USB-C protocol **and** can act as a USB host. Displays, adapters and docks are USB devices only.
