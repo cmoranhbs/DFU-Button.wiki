@@ -13,6 +13,12 @@ The status line also reads **No device connected**.
 - **Wake or charge the target.** A Mac with a completely flat battery may need a few minutes on power first.
 - **MagSafe doesn't work.** Only USB-C ports are used.
 
+## More than one device is connected
+
+> *More than one device is connected, so it isn't clear which one to restart.*
+
+`reboot` without a port only acts when it's unambiguous. In the app, select the device; in Terminal, name the port (`reboot Port-USB-C@2`), or disconnect the other devices. If the window shows **Which one?** on a DFU device, DFU Button couldn't link it to a port. Unplug the devices you're not working on.
+
 ## Not supported
 
 > *The Studio Display is an accessory, and accessories can't be put into DFU mode.* / *… isn't an Apple Silicon Mac or iPad …*

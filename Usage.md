@@ -12,10 +12,19 @@ The top of the window lists **every device on a USB-C port**, by name, one row e
 | 🟢 **MacBook Pro** on Port-USB-C@1 | A supported device. The **DFU** button will restart it in DFU mode. |
 | 🟢 **Apple device** on Port-USB-C@1 | A supported Apple device that didn't report a name. It's treated as a Mac. |
 | 🟠 **Studio Display** on Port-USB-C@2 · `Not supported` | Connected but **not supported**: displays, adapters, docks and non-Apple devices. The window says why, and it never sends them a DFU request. |
-| 🟢 … · `DFU target` | Shown when more than one supported device is connected, marking the one the button will use (the first USB-C port wins). |
-| 🟢 **iPad / Mac / Device in DFU mode (chip XXXX)** | A device is already in DFU mode. The window switches to the DFU panel. |
+| 🔵 … · `DFU target` | With more than one supported device, the rows are **clickable**. The highlighted one is what the **DFU** button acts on. Click another row to choose it. |
+| ✅ … · `In DFU mode` | That device is in DFU mode. Selecting it shows the DFU panel. |
+| ❓ **A device** · `Which one?` | A device is in DFU mode, but DFU Button can't tell which port it's on (see [Exit DFU](#the-dfu-panel)). |
 
 If no supported device is connected, the **DFU** button is greyed out.
+
+### Choosing the device
+
+The request always goes to the **selected device's port**, and the privileged helper checks that port again before sending. It must still be connected and supported, and not already in DFU. By default the window selects:
+1. a device that is in DFU mode,
+2. otherwise the device on the first USB-C port.
+
+Your choice sticks until you pick another device or unplug it.
 
 <p align="center"><img src="https://raw.githubusercontent.com/cmoranhbs/DFU-Button/main/docs/main-window.png" width="380" alt="Main window"></p>
 
@@ -31,12 +40,14 @@ If no supported device is connected, the **DFU** button is greyed out.
 
 <p align="center"><img src="https://raw.githubusercontent.com/cmoranhbs/DFU-Button/main/docs/dfu-panel.png" width="380" alt="DFU panel"></p>
 
-When a device is in DFU mode (USB ID `05AC:1227`, "Apple Mobile Device (DFU Mode)"), the window offers two options:
+When the selected device is in DFU mode (USB ID `05AC:1227`, "Apple Mobile Device (DFU Mode)"), the window offers two options:
 
 - **Open Apple Configurator**: launches Apple Configurator, where the device shows up as **DFU**. There you can **Revive** it (reinstall firmware, keep data) or **Restore** it (erase and reinstall). If Apple Configurator isn't installed, this button reads **Get Apple Configurator** and opens the Mac App Store.
-- **Exit DFU and Restart**: sends the reboot message to the device, so it starts up normally. This also asks for Touch ID.
+- **Exit DFU and Restart the iPad** (or Mac): sends the reboot message to **that device's port only**, so it starts up normally. Other connected devices aren't touched. This also asks for Touch ID.
 
-The status line shows the chip ID from the device's DFU USB serial number, for example `chip 8027` for A12X/A12Z or `chip 8103` for M1.
+DFU Button links a DFU device to its USB-C port through macOS's USB controller, so it knows exactly which device to restart. If that link can't be made and more than one device is connected, the row reads **Which one?** and **Exit DFU** is disabled. Unplug the devices you're not working on, and it becomes available.
+
+Hover over the row to see the chip ID from the device's DFU USB serial number, for example `chip 8027` for A12X/A12Z, `chip 8103` for M1 or `chip 8112` for M2.
 
 ## Supported devices
 
@@ -82,7 +93,7 @@ On **this** Mac (the host), any USB-C port works, as long as the cable goes **di
 
 The app identifies the target automatically:
 
-1. The USB-C port controller reports a product name for the partner device, or the Thunderbolt layer does. If it contains "iPad", the target is an iPad; if it contains "Mac", it's a Mac.
+1. The device's name comes from the USB-C port controller, its USB connection (an iPad shows up as "iPad", a starting Mac as "Macintosh"), or the Thunderbolt layer. If the name contains "iPad", it's an iPad; if it contains "Mac", it's a Mac. A device that doesn't report a name shows as "Apple device". The app remembers each port's name, so a device keeps it while in DFU.
 2. A normally booted iPad also appears on USB as a device named **iPad**. Macs connected to each other don't appear on USB this way.
 3. If neither check gives an answer, the app assumes a Mac.
 

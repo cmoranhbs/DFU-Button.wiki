@@ -9,7 +9,7 @@ DFU Button needs root to talk to the USB-C port controller. This page explains h
 - `dfu-daemon` lives inside the app at `Contents/MacOS/dfu-daemon`, with its launchd property list at `Contents/Library/LaunchDaemons/io.github.cmoranhbs.DFUButton.daemon.plist`.
 - The app registers it with `SMAppService.daemon(plistName:)`. macOS requires your **one-time approval** in **Login Items & Extensions**, and lists it there so you can switch it off at any time.
 - `launchd` starts it **on demand** when the app connects to its Mach service. It exits after **20 seconds** of inactivity.
-- It accepts exactly two requests, `{"command": "dfu"}` and `{"command": "reboot"}`. Anything else gets `Unsupported request`.
+- It accepts exactly two requests, `{"command": "dfu"}` and `{"command": "reboot"}`, each with an optional `"port"`. The port name must be under 64 characters, made of letters, digits, space, `-`, `@` and `.`, and the helper checks it against the ports that exist. Anything else gets `Unsupported request` or `Invalid port name`.
 - The hardware code is **linked into the daemon**, so it never runs another executable, script or shell.
 - It reads only the IOKit registry and its own port controller. It has no files or settings of its own, and makes no network connections.
 
