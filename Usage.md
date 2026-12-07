@@ -14,6 +14,7 @@ The top of the window lists **every device on a USB-C port**, by name, one row e
 | 🟠 **Studio Display** on Port-USB-C@2 · `Not supported` | Connected but **not supported**: displays, adapters, docks and non-Apple devices. The window says why, and it never sends them a DFU request. |
 | 🔵 … · `DFU target` | With more than one supported device, the rows are **clickable**. The highlighted one is what the **DFU** button acts on. Click another row to choose it. |
 | ✅ … · `In DFU mode` | That device is in DFU mode. Selecting it shows the DFU panel. |
+| 🛟 … · `Recovery mode` | That device is in recovery mode. Selecting it shows the [recovery panel](#the-recovery-panel). Hover over the row to see its serial number. |
 | ❓ **A device** · `Which one?` | A device is in DFU mode, but DFU Button can't tell which port it's on (see [Exit DFU](#the-dfu-panel)). |
 
 If no supported device is connected, the **DFU** button is greyed out.
@@ -21,7 +22,7 @@ If no supported device is connected, the **DFU** button is greyed out.
 ### Choosing the device
 
 The request always goes to the **selected device's port**, and the privileged helper checks that port again before sending. It must still be connected and supported, and not already in DFU. By default the window selects:
-1. a device that is in DFU mode,
+1. a device that is in DFU or recovery mode,
 2. otherwise the device on the first USB-C port.
 
 Your choice sticks until you pick another device or unplug it.
@@ -49,6 +50,29 @@ When the selected device is in DFU mode (USB ID `05AC:1227`, "Apple Mobile Devic
 DFU Button links a DFU device to its USB-C port through macOS's USB controller, so it knows exactly which device to restart. If that link can't be made and more than one device is connected, the row reads **Which one?** and **Exit DFU** is disabled. Unplug the devices you're not working on, and it becomes available.
 
 Hover over the row to see the chip ID from the device's DFU USB serial number, for example `chip 8027` for A12X/A12Z, `chip 8103` for M1 or `chip 8112` for M2.
+
+If you've set up [Jamf Pro](Jamf-Pro), a card under the buttons shows the device's Jamf Pro record: name, serial number, model, enrollment and Activation Lock status, with an **Open Record** link.
+
+## The recovery panel
+
+<p align="center"><img src="https://raw.githubusercontent.com/cmoranhbs/DFU-Button/main/docs/recovery-panel.png" width="380" alt="Recovery panel"></p>
+
+A device in **recovery mode** shows up on USB as "Apple Mobile Device (Recovery Mode)", USB ID `05AC:1280` to `05AC:1283`. A device ends up there after an update fails, or when you put it there yourself. When it's selected, the window offers:
+
+- **Open Apple Configurator**, as in the DFU panel.
+- **Restart**: sends the reboot message to that device's port. If its software is damaged, it may come straight back to recovery mode; then erase and restore it.
+- **DFU Mode**: restarts it in DFU mode, for when Configurator needs DFU rather than recovery.
+- **Erase and Restore…**: the same as from DFU. See [Erase and Restore](Erase-and-Restore).
+
+**Restart** and **DFU Mode** ask for Touch ID, like the DFU button. Recovery mode reports the device's serial number, so the [Jamf Pro](Jamf-Pro) lookup can find Macs by serial number.
+
+## Settings and updates
+
+**DFU Button → Settings…** (⌘,) has two tabs:
+- **General:** **Check for updates automatically**. When this is on, DFU Button asks GitHub once a day whether there's a newer release. If there is, a banner appears at the top of the window, with a link to the release. **Check Now**, or **DFU Button → Check for Updates…**, checks straight away.
+- **Jamf Pro:** the server and API client for the [Jamf Pro](Jamf-Pro) lookup.
+
+After a restore finishes or fails, DFU Button posts a **notification**, so you can leave it running in the background. macOS asks once whether to allow notifications.
 
 ## Supported devices
 
@@ -104,5 +128,6 @@ While a device is in DFU mode, the app keeps showing the type it last saw.
 
 | Key | Action |
 |---|---|
-| **Return** | DFU button (main window), or **Open Apple Configurator** (DFU panel) |
+| **Return** | DFU button (main window), or **Open Apple Configurator** (DFU and recovery panels) |
+| **⌘,** | Settings |
 | **⌘Q** | Quit |

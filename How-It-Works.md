@@ -65,7 +65,15 @@ The app works out what's connected without root, every 1.5 seconds:
 - **Which port, and what's on it.** `dfu-helper detect` walks the IOKit registry under each port controller. It reports the port name (`Port-USB-C@1`) and the partner's product name, read from the `AppleUVDM` node's `Product` property (for example `iPad`).
 - **Every device, named and classified.** `dfu-helper list` gives each port's device a name. It uses the `AppleUVDM` product name if there is one, then the Thunderbolt/USB4 `Device Model Name` (e.g. `Studio Display`), then a generic "Apple device" or "USB-C device". A device is **supported** only if it speaks Apple's VDM protocol **and** its USB-PD Discover Identity header has bit 31 ("USB communications capable as host") set. Macs and iPads have it; displays, adapters and docks don't. As a backstop, names containing Display, Adapter, Dock, Hub or Cable are also treated as unsupported. The root helper enforces this too: `dfu` only ever targets a supported device. `reboot` prefers supported devices, but can also restart other Apple devices, so a device in DFU can always be brought back.
 - **iPad on USB.** It looks for an Apple (`idVendor 0x05AC`) `IOUSBHostDevice` whose `USB Product Name` is `iPad`. The app filters in code, because IOKit's USB matching ignores the vendor ID unless a product ID is given too.
+- **In recovery mode.** It looks for USB devices `05AC:1280` to `05AC:1283` ("Apple Mobile Device (Recovery Mode)"), linked to their port the same way as DFU devices (below). Their serial number string carries the chip ID, the ECID and the device's serial number (`SRNM:[…]`).
 - **Already in DFU, and on which port.** It looks for USB device `05AC:1227` ("Apple Mobile Device (DFU Mode)"). Its serial number string carries the chip ID, e.g. `CPID:8112 … ECID:…`; the app shows only the CPID. To find **which USB-C port** it's on, the helper walks up from the USB device to its USB controller port entry (e.g. `usb-drd1-port-hs`). That entry's `UsbIOPort` property holds the IOService path of the USB-C port it serves (`…/Port-USB-C@2`). The same link gives normally attached Apple devices their USB name, such as `iPad`. A `reboot` is only sent to a device whose port is known, or when only one device could be meant.
+
+## Downloads, Jamf Pro and updates
+
+These run in the app, as you, never in the privileged helper:
+- **Software downloads** for Erase and Restore use `/usr/bin/curl`. It runs with `--continue-at -` to resume, and `--speed-limit 2000000 --speed-time 20` to drop a slow connection, in a loop that reconnects. HTTPS is required, for redirects too. CryptoKit then checks the file's SHA-256. See [Erase and Restore](Erase-and-Restore#when-dfu-button-downloads-the-software).
+- **Jamf Pro** lookups use `URLSession`, with an OAuth client-credentials token. See [Jamf Pro](Jamf-Pro#requests-it-makes).
+- **The update check** reads `https://api.github.com/repos/cmoranhbs/DFU-Button/releases/latest`, at most once a day.
 
 ## Process layout
 

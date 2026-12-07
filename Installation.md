@@ -46,7 +46,9 @@ From then on, each press only asks for **Touch ID**, with your account password 
 
 ## Updating
 
-Download the new DMG and drag the new app over the old one in Applications, choosing **Replace**. The helper approval normally carries over, because it's tied to the app's bundle ID and signing team. If the app shows the one-time setup message again, switch DFU Button back on in **Login Items & Extensions**.
+DFU Button checks GitHub once a day for a new release. When there is one, a banner at the top of the window links to it. You can also choose **DFU Button → Check for Updates…**, or turn the daily check off in **Settings → General**. It only tells you about updates; it doesn't install them.
+
+To update, download the new DMG and drag the new app over the old one in Applications, choosing **Replace**. The helper approval normally carries over, because it's tied to the app's bundle ID and signing team. If the app shows the one-time setup message again, switch DFU Button back on in **Login Items & Extensions**.
 
 ## Uninstalling
 

@@ -8,26 +8,32 @@ H="/Applications/DFU Button.app/Contents/MacOS/dfu-helper"
 
 | Command | Root? | What it does |
 |---|---|---|
-| `"$H" list` | no | Lists every device on a USB-C port: `DEV: <port>\|<name>\|supported\|unsupported\|<reason>\|target\|dfu\|<chip>\|<ecid>`, then `OK: <count>`. `target` marks the device `dfu` would use by default, and `dfu` marks a device in DFU mode, with its chip ID and ECID. A DFU device that can't be linked to a port is listed as `DFU: <chip>\|<ecid>`. |
+| `"$H" list` | no | Lists every device on a USB-C port: `DEV: <port>\|<name>\|supported\|unsupported\|<reason>\|target\|dfu\|recovery\|<chip>\|<ecid>\|<serial>`, then `OK: <count>`. `target` marks the device `dfu` would use by default. `dfu` or `recovery` marks a device in that mode, with its chip ID and ECID; recovery mode adds the serial number. A DFU device that can't be linked to a port is listed as `DFU: <chip>\|<ecid>`. |
 | `"$H" check-dfu [port]` | no | Which device `dfu` would use (`OK: <port>\|<name>`), or why it would refuse. Sends nothing. |
 | `"$H" check-reboot [port]` | no | The same for `reboot` |
 | `"$H" detect` | no | Prints `OK: <port>\|<name>` for the device `dfu` would use, e.g. `OK: Port-USB-C@1\|iPad`. If only unsupported devices are connected, it prints `ERR: Studio Display on Port-USB-C@2 is not supported: …`. Exit code 0 if a supported device is found. |
 | `"$H" status` | for details | Lists every port controller, with its RID, port name, connection state, firmware mode, and the connected device's name, PD vendor ID and USB-host bit. Without root, the connection details show `(run as root)`. |
-| `sudo "$H" dfu [port]` | yes | Restarts a device in DFU mode, e.g. `dfu Port-USB-C@2`. Without a port, it uses the default target. It refuses unsupported devices and devices already in DFU. |
-| `sudo "$H" reboot [port]` | yes | Restarts a device normally, e.g. to leave DFU. Without a port, it uses the one device in DFU (or the only Apple device). If more than one device could be meant, it refuses rather than guessing. |
+| `sudo "$H" dfu [port]` | yes | Restarts a device in DFU mode, e.g. `dfu Port-USB-C@2`, including one in recovery mode. Without a port, it uses the default target. It refuses unsupported devices and devices already in DFU. |
+| `sudo "$H" reboot [port]` | yes | Restarts a device normally, e.g. to leave DFU or recovery mode. Without a port, it uses the one device in DFU or recovery mode (or the only Apple device). If more than one device could be meant, it refuses rather than guessing. |
 
 Example `list` output with an iPad, and a Mac in DFU mode:
 
 ```
-DEV: Port-USB-C@1|iPad|supported||target|||
-DEV: Port-USB-C@2|Apple device|supported|||dfu|8112|1A2B3C4D5E6F
+DEV: Port-USB-C@1|iPad|supported||target||||
+DEV: Port-USB-C@2|Apple device|supported|||dfu|8112|1A2B3C4D5E6F|
 OK: 2
+```
+
+And an iPad in recovery mode:
+
+```
+DEV: Port-USB-C@1|Apple device|supported||target|recovery|8027|1A2B3C4D5E6F|DMPXXXXXXXXX
 ```
 
 And with a Studio Display:
 
 ```
-DEV: Port-USB-C@2|Studio Display|unsupported|accessories can't be put into DFU mode||||
+DEV: Port-USB-C@2|Studio Display|unsupported|accessories can't be put into DFU mode|||||
 ```
 
 Port names are the ones `list` prints, like `Port-USB-C@1`. Quote them if they contain spaces.

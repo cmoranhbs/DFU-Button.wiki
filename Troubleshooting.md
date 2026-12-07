@@ -100,7 +100,15 @@ Avoid `sfltool resetbtm`: it resets background-item approvals for **every** app 
 
 ## Erase and Restore problems
 
-See [Erase and Restore → If it goes wrong](Erase-and-Restore#if-it-goes-wrong). Every restore writes a log: **Help → Show Restore Log**.
+See [Erase and Restore → If it goes wrong](Erase-and-Restore#if-it-goes-wrong), which includes the download messages. Every restore writes a log: **Help → Show Restore Log**.
+
+## Jamf Pro lookup problems
+
+See [Jamf Pro → If it goes wrong](Jamf-Pro#if-it-goes-wrong).
+
+## No update banner, or "Couldn't check for updates"
+
+The update check needs to reach `api.github.com`. Check the network, or check by hand on the [Releases](https://github.com/cmoranhbs/DFU-Button/releases) page. To stop the daily check, turn off **Settings → General → Check for updates automatically**.
 
 ## Collecting details for a bug report
 

@@ -5,7 +5,7 @@
 Paste this into Terminal. It asks for your administrator password once.
 
 ```bash
-osascript -e 'quit app "DFU Button"' 2>/dev/null; sudo launchctl bootout system/io.github.cmoranhbs.DFUButton.daemon 2>/dev/null; sudo rm -rf "/Applications/DFU Button.app"; defaults delete io.github.cmoranhbs.DFUButton 2>/dev/null; rm -rf ~/Library/Logs/"DFU Button"; echo "DFU Button removed."
+osascript -e 'quit app "DFU Button"' 2>/dev/null; sudo launchctl bootout system/io.github.cmoranhbs.DFUButton.daemon 2>/dev/null; sudo rm -rf "/Applications/DFU Button.app"; defaults delete io.github.cmoranhbs.DFUButton 2>/dev/null; rm -rf ~/Library/Logs/"DFU Button" ~/Downloads/"DFU Button"; security delete-generic-password -s io.github.cmoranhbs.DFUButton.JamfPro >/dev/null 2>&1; echo "DFU Button removed."
 ```
 
 | Step | What it removes |
@@ -13,10 +13,11 @@ osascript -e 'quit app "DFU Button"' 2>/dev/null; sudo launchctl bootout system/
 | `osascript -e 'quit app "DFU Button"'` | Quits the app if it's open |
 | `sudo launchctl bootout system/io.github.cmoranhbs.DFUButton.daemon` | Stops and unloads the privileged helper |
 | `sudo rm -rf "/Applications/DFU Button.app"` | Deletes the app, including the helper inside it. This is **permanent**, not moved to the Trash. |
-| `defaults delete io.github.cmoranhbs.DFUButton` | Deletes its preferences: the window position, and whether you've seen the setup checklist. |
-| `rm -rf ~/Library/Logs/"DFU Button"` | Deletes the [restore logs](Erase-and-Restore#logs), if you've used Erase and Restore |
+| `defaults delete io.github.cmoranhbs.DFUButton` | Deletes its preferences: the window position, whether you've seen the setup checklist, the update-check setting, and the Jamf Pro server and client ID. |
+| `rm -rf ~/Library/Logs/"DFU Button" ~/Downloads/"DFU Button"` | Deletes the [restore logs](Erase-and-Restore#logs), and the IPSW files DFU Button [downloaded](Erase-and-Restore#when-dfu-button-downloads-the-software). These can be many GB. Leave out `~/Downloads/"DFU Button"` to keep them. |
+| `security delete-generic-password -s io.github.cmoranhbs.DFUButton.JamfPro` | Deletes the [Jamf Pro](Jamf-Pro) client secret from your login keychain, if you saved one |
 
-That's everything. DFU Button doesn't install anything else: no files in `/Library`, no caches, no kernel extensions, nothing outside the app bundle apart from its preferences and logs.
+That's everything. DFU Button doesn't install anything else: no files in `/Library`, no kernel extensions. Outside the app bundle, it only keeps its preferences, logs, downloaded software and keychain item.
 
 ## Recommended: remove the helper from the app first
 

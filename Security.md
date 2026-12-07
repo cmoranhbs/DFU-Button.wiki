@@ -51,6 +51,22 @@ Erase and Restore runs Apple Configurator's `cfgutil` as **you**, not as root, s
 
 `cfgutil` is run from inside the installed Apple Configurator app, with the ECID and IPSW path passed as separate arguments, not through a shell.
 
+When DFU Button downloads the software itself:
+- It only downloads from Apple's servers (`apple.com`, `cdn-apple.com`), over HTTPS. A release listed on ipsw.me with any other address is ignored.
+- It checks the file's SHA-256 before anything is erased.
+- The real protection against a tampered file is Apple's: a device only installs software that Apple signs for it, at restore time.
+- `curl` runs as you, with its arguments passed directly, not through a shell.
+
+### Jamf Pro
+
+- The client secret is stored in your **login keychain**. The server address and client ID are stored in preferences. The access token lives in memory only.
+- Only HTTPS servers are accepted.
+- DFU Button only reads. Give its API client the **Read Mobile Devices** and **Read Computers** privileges and nothing else.
+
+### Network connections
+
+The privileged helper never connects to the network. The app connects only to GitHub (the update check, which you can turn off), ipsw.me and Apple (software downloads you choose), and your Jamf Pro server (if set up).
+
 ## Ad-hoc builds (no Developer ID)
 
 `SMAppService` daemons need a Developer ID team, so a plain `./build.sh` build falls back to the AppleScript administrator prompt (`do shell script … with administrator privileges`). That path is hardened too:

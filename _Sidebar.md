@@ -5,6 +5,7 @@
 - [Uninstalling](Uninstalling)
 - [Usage](Usage)
 - [Erase and Restore](Erase-and-Restore)
+- [Jamf Pro](Jamf-Pro)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 

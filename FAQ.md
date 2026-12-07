@@ -28,7 +28,13 @@ iPads with a USB-C port. It has been tested on an iPad Pro (A12X/A12Z). Newer US
 Only for what comes after DFU (revive/restore). DFU Button itself only gets the device into, or out of, DFU mode.
 
 **Does it need an internet connection?**
-No. Apple Configurator needs one to download firmware.
+Not to enter or leave DFU mode. Erase and Restore needs one to download the software, unless you use an IPSW file.
+
+**What about recovery mode?**
+DFU Button recognizes a device in recovery mode, and offers **Restart**, **DFU Mode** and **Erase and Restore…** for it. See [The recovery panel](Usage#the-recovery-panel).
+
+**Can it show the Activation Lock bypass code from Jamf Pro?**
+It shows whether Activation Lock is on, and links to the device's record in Jamf Pro, which shows the bypass code. Jamf Pro's API doesn't return bypass codes. See [Jamf Pro](Jamf-Pro).
 
 **Why does it need a background helper?**
 Talking to the USB-C port controller requires root. A helper approved once by you, then confirmed with Touch ID on each press, is the macOS-native way to do that. It's safer and less intrusive than asking for an administrator password every time. See [Security](Security).
@@ -37,7 +43,10 @@ Talking to the USB-C port controller requires root. A helper approved once by yo
 No. `launchd` starts it on demand, and it quits after 20 seconds of inactivity.
 
 **Is my data sent anywhere?**
-No. The app makes no network connections. The only exceptions are the **Get Apple Configurator** link, which opens the App Store, and the DFU-port help link, which opens Apple's support site.
+No, nothing is sent to the developer, and there is no analytics. DFU Button only connects to:
+- **GitHub**, once a day, to check for a new release. Turn this off in **Settings → General**.
+- **ipsw.me and Apple**, when you choose to have DFU Button download the software for a restore. The device's model identifier, such as `iPad8,11`, is sent to ipsw.me.
+- **Your Jamf Pro server**, if you set it up. The device's UDID or serial number is sent to it.
 
 **What license is it under?**
 MIT, except `helper/dfu-helper.c`, which is adapted from [macvdmtool](https://github.com/AsahiLinux/macvdmtool) and is Apache-2.0. Both license texts are in the DMG's **Licenses** folder, and inside the app at `Contents/Resources`.

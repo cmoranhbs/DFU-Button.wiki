@@ -1,28 +1,45 @@
 # Erase and Restore
 
-**Erase and Restore** wipes a device that's in DFU mode, and installs a fresh copy of its operating system. It uses Apple Configurator's restore, so the result is the same as **Restore** in Configurator's own window. DFU Button makes it one button, aimed at the exact device you picked.
+**Erase and Restore** wipes a device that's in DFU or recovery mode, and installs a fresh copy of its operating system. It uses Apple Configurator's restore, so the result is the same as **Restore** in Configurator's own window. DFU Button makes it one button, aimed at the exact device you picked.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/cmoranhbs/DFU-Button/main/docs/erase-restore.png" width="360" alt="DFU panel with Erase and Restore">
-  <img src="https://raw.githubusercontent.com/cmoranhbs/DFU-Button/main/docs/restore-countdown.png" width="400" alt="Erase and Restore confirmation counting down">
+  <img src="https://raw.githubusercontent.com/cmoranhbs/DFU-Button/main/docs/restore-software.png" width="400" alt="Erase and Restore confirmation with the three software choices">
 </p>
 
 ## What you need
 
 - **[Apple Configurator](https://apps.apple.com/app/id1037126344)** from the Mac App Store. DFU Button uses the `cfgutil` tool inside it, so you don't need to install Configurator's Automation Tools. **Quit the Apple Configurator app** before restoring, because the two can get in each other's way.
-- The device **in DFU mode**, connected to this Mac.
+- The device **in DFU or recovery mode**, connected to this Mac.
 - Either an internet connection (for the latest software from Apple), or an **IPSW file** for the device.
 
 ## Steps
 
-1. Put the device into DFU with the **DFU** button. Its row then shows **In DFU mode**.
-2. Click **Erase and Restore…**. First, DFU Button checks that Apple Configurator sees **exactly that device**, by matching its ECID. If it doesn't, nothing happens, and the window tells you why.
+1. Put the device into DFU with the **DFU** button. Its row then shows **In DFU mode**. A device that's already in recovery mode can be restored from there.
+2. Click **Erase and Restore…**. First, DFU Button checks that Apple Configurator sees **exactly that device**, by matching its ECID. If it doesn't, nothing happens, and the window tells you why. Then it looks up the newest release Apple is signing for that model.
 3. The confirmation sheet shows the device's model, port and chip. Under **Software**, choose:
-   - **Latest *OS* from Apple**: Apple Configurator downloads it first if it isn't cached (several GB).
+   - ***OS* *version*, downloaded by DFU Button** (the default, when the lookup worked): DFU Button downloads the signed release from Apple before anything is erased. See [below](#when-dfu-button-downloads-the-software). The size is shown, or **already downloaded** if it's in **Downloads › DFU Button** from an earlier restore.
+   - **Latest *OS* from Apple**: Apple Configurator downloads it during the restore, if it isn't cached (several GB).
    - **An IPSW file on this Mac**: click **Choose IPSW…** and pick the file.
 4. Click **Erase and Restore**. A **10-second countdown** starts, and the only button is **Stop**: click it, or press Return or Escape, to change your mind. (Before the countdown, **Cancel** closes the sheet.)
 5. At zero, confirm with **Touch ID** (or your password).
-6. The window shows Apple Configurator's progress, step by step. **Keep the cable connected.** See [How long it takes](#how-long-it-takes).
+6. If DFU Button is downloading the software, the window shows the download first, then Apple Configurator's progress, step by step. **Keep the cable connected.** See [How long it takes](#how-long-it-takes).
+7. When it's done, or if it fails, you get a notification.
+
+## When DFU Button downloads the software
+
+<p align="center"><img src="https://raw.githubusercontent.com/cmoranhbs/DFU-Button/main/docs/download-progress.png" width="360" alt="Downloading iPadOS before the restore"></p>
+
+- **Where the file comes from:** [ipsw.me](https://ipsw.me) lists the releases Apple is still signing for the model, with each file's size and SHA-256 checksum. DFU Button takes the newest one. It only downloads files on Apple's own servers (`apple.com` or `cdn-apple.com`), over HTTPS.
+- **Dropped connections:** the download resumes where it stopped.
+- **Slow connections:** if a connection stays under 2 MB/s for 20 seconds, DFU Button drops it and connects again. In testing, one connection to Apple's servers ran at about 200 KB/s, and a fresh one at about 100 MB/s.
+- **Checking:** before the restore, the whole file is checked against its SHA-256 checksum. If it doesn't match, the file is deleted and nothing is erased.
+- **Stopping:** **Stop Download** stops it, with nothing erased. The next attempt picks up where it stopped.
+- **Where it's kept:** `~/Downloads/DFU Button`. The file stays there for the next device of the same model; **Help → Show Downloaded Software** opens the folder. Delete the files when you no longer need them: a macOS IPSW is about 20–25 GB, an iPadOS one about 10 GB.
+- **First use:** macOS may ask whether DFU Button can use your **Downloads** folder.
+- **Sleep:** the Mac is kept awake while a download or restore is running.
+
+The checksum catches damaged downloads. What protects you from a tampered file is the restore itself: a device only accepts software that Apple has signed for it.
 
 ## How long it takes
 
@@ -44,7 +61,7 @@ When it's done, the device starts up as if new.
 
 ## Getting an IPSW file
 
-An IPSW avoids the download during the restore, and it's the way to go on a slow connection.
+An IPSW file you already have avoids a download. Since 1.5, DFU Button can also [download the signed IPSW](#when-dfu-button-downloads-the-software) for you.
 
 | Device | Where to get its IPSW |
 |---|---|
@@ -55,19 +72,24 @@ Apple only lets you install versions it still **signs**, usually the latest one 
 
 ## After the restore
 
-- **Activation Lock stays on.** To set the device up again, you'll need its Apple Account, or your MDM's Activation Lock bypass code. A device in Apple Business Manager re-enrolls in your MDM during setup.
+- **Activation Lock stays on.** To set the device up again, you'll need its Apple Account, or your MDM's Activation Lock bypass code. A device in Apple Business Manager re-enrolls in your MDM during setup. With the [Jamf Pro](Jamf-Pro) lookup set up, the DFU panel shows whether Activation Lock is on before you erase, and links to the record that has the bypass code.
 - Your MDM doesn't know about the erase until the device checks in again.
 
 ## Logs
 
-Every restore writes Apple Configurator's full output to `~/Library/Logs/DFU Button/Restore <date> at <time>.log`, including the command, each step, and the result. Open the latest with **Help → Show Restore Log**, or the folder with **Help → Open Logs Folder**. The restore panel also has a **Show Log** button.
+Every restore writes a log to `~/Library/Logs/DFU Button/Restore <date> at <time>.log`. It has Apple Configurator's full output, including the command, each step and the result. When DFU Button downloads the software, the log also covers the download: each connection, the checksum, and the file used. Open the latest with **Help → Show Restore Log**, or the folder with **Help → Open Logs Folder**. The restore panel also has a **Show Log** button.
 
 ## If it goes wrong
 
 | What you see | What to do |
 |---|---|
 | **"Apple Configurator doesn't see the iPad"** | Quit Apple Configurator if it's open, then try again. Check that the device is still in DFU. |
-| **The download is very slow** | Downloads from Apple occasionally land on a slow connection: in one test, about 200 KB/s, against about 100 MB/s on a fresh connection. A fresh attempt usually gets a fast connection; for a reliable result, use an IPSW file. |
+| **The download is very slow** (Apple Configurator downloading) | Downloads from Apple occasionally land on a slow connection: in one test, about 200 KB/s, against about 100 MB/s on a fresh connection. Choose **downloaded by DFU Button** instead, which reconnects when a connection is slow, or use an IPSW file. |
+| **"The download from Apple isn't making progress"** | Six connections in a row added nothing. Check the network, then try again; it resumes where it stopped. |
+| **"The download was damaged: its checksum doesn't match Apple's"** | The file was deleted, and nothing was erased. Try again to download it afresh. |
+| **"There isn't enough free space to download …"** | Free up space on the disk with your home folder. It needs the rest of the download plus 2 GB. |
+| **"DFU Button couldn't save to Downloads › DFU Button"** | Allow DFU Button to use the Downloads folder: **System Settings → Privacy & Security → Files and Folders**. |
+| **No "downloaded by DFU Button" option** | The lookup didn't work: you're offline, ipsw.me didn't answer, or the model isn't listed. The other two options still work. |
 | **"Restore failed: …"** | The message comes from Apple Configurator. Open the log (**Show Log**) for the full output. The device usually stays in DFU or recovery, so you can retry. |
 | **"Couldn't load IPSW at path: …"** | The file is incomplete, not for this model, or no longer signed. Download it again for the right model. |
 
@@ -77,3 +99,8 @@ Every restore writes Apple Configurator's full output to `~/Library/Logs/DFU But
   - an iPad (iPad8,11) from a local IPSW, in 1.4;
   - the same iPad with **Latest iPadOS from Apple**, downloaded by Apple Configurator, in 1.4.1;
   - a Mac (Mac14,9, M2 Pro) from a macOS IPSW downloaded with Mist, in 1.4.
+- **Tested in 1.5, so far:** looking up the signed release for an iPad and a Mac, and stopping and resuming the download of the 11 GB iPadOS file, at about 100 MB/s.
+- **Not yet tested:**
+  - a full restore from a file DFU Button downloaded;
+  - reconnecting when a connection is slow;
+  - restoring a device that's in recovery mode.
