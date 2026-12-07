@@ -37,7 +37,7 @@
 - **Host:** Apple Silicon Mac, macOS 14 or later. Developed and tested on macOS 27.
 - **Targets tested:** Apple Silicon Macs and a USB-C iPad Pro (A12X/A12Z).
 - It relies on a **private Apple interface**, the same one [macvdmtool](https://github.com/AsahiLinux/macvdmtool) uses, so a future macOS update could break it.
-- **Current version:** [1.4](https://github.com/cmoranhbs/DFU-Button/releases/latest). It adds [Erase and Restore](Erase-and-Restore), using Apple Configurator, and a setup checklist on first launch.
+- **Current version:** [1.4.1](https://github.com/cmoranhbs/DFU-Button/releases/latest). 1.4 added [Erase and Restore](Erase-and-Restore), using Apple Configurator, and a setup checklist on first launch. 1.4.1 makes restore progress clearer and simplifies the countdown.
 
 ## License
 

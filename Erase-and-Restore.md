@@ -20,9 +20,11 @@
 3. The confirmation sheet shows the device's model, port and chip. Under **Software**, choose:
    - **Latest *OS* from Apple**: Apple Configurator downloads it first if it isn't cached (several GB).
    - **An IPSW file on this Mac**: click **Choose IPSW…** and pick the file.
-4. Click **Erase and Restore**. A **10-second countdown** starts. Click **Stop** (or press Return) to stop it, or **Cancel** to close the sheet.
+4. Click **Erase and Restore**. A **10-second countdown** starts, and the only button is **Stop**: click it, or press Return or Escape, to change your mind. (Before the countdown, **Cancel** closes the sheet.)
 5. At zero, confirm with **Touch ID** (or your password).
-6. The window shows Apple Configurator's progress. **Keep the cable connected.** An iPad restore from a local IPSW took about 7 minutes in testing.
+6. The window shows Apple Configurator's progress. **Keep the cable connected.** In testing, an iPad took about 7 minutes from a local IPSW, and a Mac about 12½ minutes.
+
+   Configurator reports a percentage early on, then usually goes quiet while it installs the system. When that happens, the bar switches to a moving "still working" bar with the elapsed time, so a long wait doesn't look stuck.
 
 When it's done, the device starts up as if new.
 
@@ -57,5 +59,4 @@ Every restore writes Apple Configurator's full output to `~/Library/Logs/DFU But
 
 ## Status
 
-- **Tested:** restoring an iPad (iPad8,11) from a local IPSW.
-- **Not yet tested:** restoring a **Mac** through `cfgutil`. Apple Configurator's window restores Apple silicon Macs, so it's expected to work.
+- **Tested:** restoring an iPad (iPad8,11) from a local IPSW, and a Mac (Mac14,9, M2 Pro) from a macOS IPSW downloaded with Mist.
