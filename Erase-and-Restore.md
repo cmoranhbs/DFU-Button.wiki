@@ -22,9 +22,23 @@
    - **An IPSW file on this Mac**: click **Choose IPSW…** and pick the file.
 4. Click **Erase and Restore**. A **10-second countdown** starts, and the only button is **Stop**: click it, or press Return or Escape, to change your mind. (Before the countdown, **Cancel** closes the sheet.)
 5. At zero, confirm with **Touch ID** (or your password).
-6. The window shows Apple Configurator's progress. **Keep the cable connected.** In testing, an iPad took about 7 minutes from a local IPSW, and a Mac about 12½ minutes.
+6. The window shows Apple Configurator's progress, step by step. **Keep the cable connected.** See [How long it takes](#how-long-it-takes).
 
-   Configurator reports a percentage early on, then usually goes quiet while it installs the system. When that happens, the bar switches to a moving "still working" bar with the elapsed time, so a long wait doesn't look stuck.
+## How long it takes
+
+Times from testing, on a fast connection:
+
+| Device | Software | Steps Configurator shows | Time |
+|---|---|---|---|
+| iPad (iPad8,11) | IPSW file on this Mac | Waiting for the device → Installing iPadOS | about 7 min |
+| iPad (iPad8,11) | Latest iPadOS from Apple | Waiting for the device → **Downloading** → **Unzipping** → **Installing** iPadOS | about 9 min |
+| Mac (Mac14,9, M2 Pro) | macOS IPSW from Mist | Waiting for the device → Installing System | about 12½ min |
+
+What the progress bar shows:
+- **Downloading:** a real percentage, updated continuously, up to 99%.
+- **Unzipping and Installing:** a percentage at first. Then Configurator goes quiet, typically around 50–67%, while it finishes. After 15 seconds without an update, the bar switches to a moving "still working" bar with the **elapsed time**, so a long, silent stretch doesn't look stuck.
+
+Each step starts its own percentage from 0, and the step's name shows under the bar.
 
 When it's done, the device starts up as if new.
 
@@ -53,10 +67,13 @@ Every restore writes Apple Configurator's full output to `~/Library/Logs/DFU But
 | What you see | What to do |
 |---|---|
 | **"Apple Configurator doesn't see the iPad"** | Quit Apple Configurator if it's open, then try again. Check that the device is still in DFU. |
-| **The download is very slow** | Downloads from Apple occasionally land on a slow connection. Stop the restore and try again, or use an IPSW file. |
+| **The download is very slow** | Downloads from Apple occasionally land on a slow connection: in one test, about 200 KB/s, against about 100 MB/s on a fresh connection. A fresh attempt usually gets a fast connection; for a reliable result, use an IPSW file. |
 | **"Restore failed: …"** | The message comes from Apple Configurator. Open the log (**Show Log**) for the full output. The device usually stays in DFU or recovery, so you can retry. |
 | **"Couldn't load IPSW at path: …"** | The file is incomplete, not for this model, or no longer signed. Download it again for the right model. |
 
 ## Status
 
-- **Tested:** restoring an iPad (iPad8,11) from a local IPSW, and a Mac (Mac14,9, M2 Pro) from a macOS IPSW downloaded with Mist.
+- **Tested:**
+  - an iPad (iPad8,11) from a local IPSW, in 1.4;
+  - the same iPad with **Latest iPadOS from Apple**, downloaded by Apple Configurator, in 1.4.1;
+  - a Mac (Mac14,9, M2 Pro) from a macOS IPSW downloaded with Mist, in 1.4.
