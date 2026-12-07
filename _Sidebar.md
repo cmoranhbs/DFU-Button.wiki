@@ -4,6 +4,7 @@
 - [Installation](Installation)
 - [Uninstalling](Uninstalling)
 - [Usage](Usage)
+- [Erase and Restore](Erase-and-Restore)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 

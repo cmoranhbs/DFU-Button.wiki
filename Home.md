@@ -14,7 +14,7 @@
 1. [Download the latest DMG](https://github.com/cmoranhbs/DFU-Button/releases/latest) and drag **DFU Button** to **Applications**.
 2. Connect the target with a USB-C cable. For a Mac, use its [DFU port](Usage#finding-the-dfu-port).
 3. Press **DFU** and confirm with Touch ID. The first time only, allow the helper in **System Settings → General → Login Items & Extensions**.
-4. When the window shows **IN DFU**, click **Open Apple Configurator**.
+4. When the window shows **IN DFU**, click **Open Apple Configurator**, or **Erase and Restore…** to wipe it and install a fresh OS.
 
 ## Pages
 
@@ -23,6 +23,7 @@
 | [Installation](Installation) | Requirements, installing, the one-time helper approval, updating |
 | [Uninstalling](Uninstalling) | Copy-paste Terminal command, removing the helper, leftover Login Items |
 | [Usage](Usage) | Every window state, finding the DFU port, leaving DFU, Mac vs iPad |
+| [Erase and Restore](Erase-and-Restore) | Wiping a device in DFU and installing a fresh OS, IPSW files, logs |
 | [Troubleshooting](Troubleshooting) | Each error message and how to fix it |
 | [FAQ](FAQ) | Short answers to common questions |
 | [How It Works](How-It-Works) | USB-PD vendor messages, the port controller, device detection |
@@ -36,7 +37,7 @@
 - **Host:** Apple Silicon Mac, macOS 14 or later. Developed and tested on macOS 27.
 - **Targets tested:** Apple Silicon Macs and a USB-C iPad Pro (A12X/A12Z).
 - It relies on a **private Apple interface**, the same one [macvdmtool](https://github.com/AsahiLinux/macvdmtool) uses, so a future macOS update could break it.
-- **Current version:** [1.3.1](https://github.com/cmoranhbs/DFU-Button/releases/latest). Its changes from 1.3 are packaging only: the license texts are included in the download.
+- **Current version:** [1.4](https://github.com/cmoranhbs/DFU-Button/releases/latest). It adds [Erase and Restore](Erase-and-Restore), using Apple Configurator, and a setup checklist on first launch.
 
 ## License
 

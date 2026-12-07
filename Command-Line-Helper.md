@@ -8,7 +8,7 @@ H="/Applications/DFU Button.app/Contents/MacOS/dfu-helper"
 
 | Command | Root? | What it does |
 |---|---|---|
-| `"$H" list` | no | Lists every device on a USB-C port: `DEV: <port>\|<name>\|supported\|unsupported\|<reason>\|target\|dfu\|<chip>`, then `OK: <count>`. `target` marks the device `dfu` would use by default, and `dfu` marks a device in DFU mode, with its chip ID. A DFU device that can't be linked to a port is listed as `DFU: <chip>`. |
+| `"$H" list` | no | Lists every device on a USB-C port: `DEV: <port>\|<name>\|supported\|unsupported\|<reason>\|target\|dfu\|<chip>\|<ecid>`, then `OK: <count>`. `target` marks the device `dfu` would use by default, and `dfu` marks a device in DFU mode, with its chip ID and ECID. A DFU device that can't be linked to a port is listed as `DFU: <chip>\|<ecid>`. |
 | `"$H" check-dfu [port]` | no | Which device `dfu` would use (`OK: <port>\|<name>`), or why it would refuse. Sends nothing. |
 | `"$H" check-reboot [port]` | no | The same for `reboot` |
 | `"$H" detect` | no | Prints `OK: <port>\|<name>` for the device `dfu` would use, e.g. `OK: Port-USB-C@1\|iPad`. If only unsupported devices are connected, it prints `ERR: Studio Display on Port-USB-C@2 is not supported: …`. Exit code 0 if a supported device is found. |
@@ -19,15 +19,15 @@ H="/Applications/DFU Button.app/Contents/MacOS/dfu-helper"
 Example `list` output with an iPad, and a Mac in DFU mode:
 
 ```
-DEV: Port-USB-C@1|iPad|supported||target||
-DEV: Port-USB-C@2|Apple device|supported|||dfu|8112
+DEV: Port-USB-C@1|iPad|supported||target|||
+DEV: Port-USB-C@2|Apple device|supported|||dfu|8112|1A2B3C4D5E6F
 OK: 2
 ```
 
 And with a Studio Display:
 
 ```
-DEV: Port-USB-C@2|Studio Display|unsupported|accessories can't be put into DFU mode|||
+DEV: Port-USB-C@2|Studio Display|unsupported|accessories can't be put into DFU mode||||
 ```
 
 Port names are the ones `list` prints, like `Port-USB-C@1`. Quote them if they contain spaces.

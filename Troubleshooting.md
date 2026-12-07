@@ -98,6 +98,10 @@ sudo sfltool dumpbtm | grep -B2 -A8 DFUButton
 
 Avoid `sfltool resetbtm`: it resets background-item approvals for **every** app on the Mac.
 
+## Erase and Restore problems
+
+See [Erase and Restore → If it goes wrong](Erase-and-Restore#if-it-goes-wrong). Every restore writes a log: **Help → Show Restore Log**.
+
 ## Collecting details for a bug report
 
 ```bash

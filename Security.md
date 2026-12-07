@@ -42,6 +42,15 @@ codesign -dv --verbose=2 "/Applications/DFU Button.app" 2>&1 | grep -E "Authorit
 
 Each release lists the DMG's SHA-256.
 
+### Erase and Restore
+
+Erase and Restore runs Apple Configurator's `cfgutil` as **you**, not as root, so it doesn't use the privileged helper. Before it erases anything, it:
+- checks that Apple Configurator sees the exact device (by ECID) you selected;
+- shows a **10-second countdown** you can stop;
+- asks for **Touch ID** (or your password).
+
+`cfgutil` is run from inside the installed Apple Configurator app, with the ECID and IPSW path passed as separate arguments, not through a shell.
+
 ## Ad-hoc builds (no Developer ID)
 
 `SMAppService` daemons need a Developer ID team, so a plain `./build.sh` build falls back to the AppleScript administrator prompt (`do shell script … with administrator privileges`). That path is hardened too:

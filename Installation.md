@@ -20,6 +20,17 @@ The app and the DMG are signed with a Developer ID, **notarized by Apple** and *
 
 Install it in `/Applications` and run it from there. The background helper is registered to the app's location. If you run copies from several places, each one registers its own entry.
 
+## Setup checklist
+
+On first launch, DFU Button shows a **setup checklist** with a button to fix each item:
+- **This Mac:** Apple silicon, macOS 14 or later.
+- **Installed in Applications:** so the helper is registered in one place.
+- **Privileged helper:** set up and allowed (see below).
+- **Apple Configurator:** optional, needed for [Erase and Restore](Erase-and-Restore).
+- **Touch ID:** optional, your password works too.
+
+It re-checks every 2 seconds while it's open. It appears again on a later launch if something required is missing, and you can reopen it from **Help → Setup Checklist**.
+
 ## One-time helper approval
 
 The hardware can only be driven as root, so DFU Button includes a small privileged helper. It is registered with macOS's standard background-item mechanism (`SMAppService`).

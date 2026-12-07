@@ -7,7 +7,10 @@ Device Firmware Update mode is the lowest-level recovery state of an Apple Silic
 On a Mac, entering DFU by hand means holding a specific set of keys for a precise number of seconds, and it differs between laptops and desktops. DFU Button sends the same request electronically, so it works the first time.
 
 **Does it erase anything?**
-No. Entering DFU mode changes nothing on the device. What happens next is up to you in Apple Configurator.
+Not unless you ask it to. Entering DFU mode changes nothing on the device. **Erase and Restore…** does wipe it, but only after a 10-second countdown you can stop, and Touch ID. See [Erase and Restore](Erase-and-Restore).
+
+**Is Erase and Restore the same as a remote wipe from my MDM?**
+No. An MDM wipe is sent over the network, and the device erases itself. Erase and Restore needs the device cabled to this Mac and in DFU, and it reinstalls the OS too, so it also works on a device that won't start up. Activation Lock stays on either way.
 
 **Can I get the device out of DFU without restoring it?**
 Yes. Click **Exit DFU and Restart**. You can also do it by hand. On a Mac, hold the power button for about 10 seconds, then press it again to start up. On an iPad, press and release **Volume Up**, then **Volume Down**, then hold the **top button** until the Apple logo appears.
