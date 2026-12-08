@@ -43,6 +43,8 @@
 
 ### Where it's kept
 
+<p align="center"><img src="https://raw.githubusercontent.com/cmoranhbs/DFU-Button/main/docs/settings-general.png" width="420" alt="Settings, General tab, with the download folder set to an external disk"></p>
+
 To keep downloads somewhere else, such as an external disk with more room, open **DFU Button → Settings → General** and click **Choose…** under **Downloaded software**. **Show in Finder** opens the folder, and **Use Default** goes back to `~/Downloads/DFU Button`.
 
 - Each download uses the folder that was set when it started. Changing the setting during a download doesn't move it.
