@@ -80,4 +80,4 @@ The access token is kept in memory only, and replaced when it expires.
 
 ## Status
 
-Tested against a real Jamf Pro server, where it found a device in DFU mode. **Open Record** uses Jamf Pro's web addresses `mobileDevices.html?id=…` and `computers.html?id=…`, which Jamf doesn't document.
+Tested in 1.5 against a real Jamf Pro server. It found an iPad in DFU mode and in recovery mode, and a Mac (M2 Pro or M2 Max) in DFU mode, by its provisioning UDID. **Open Record** uses Jamf Pro's web addresses `mobileDevices.html?id=…` and `computers.html?id=…`, which Jamf doesn't document.

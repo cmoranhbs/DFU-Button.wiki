@@ -66,6 +66,8 @@ A device in **recovery mode** shows up on USB as "Apple Mobile Device (Recovery 
 
 **Restart** and **DFU Mode** ask for Touch ID, like the DFU button. Recovery mode reports the device's serial number, so the [Jamf Pro](Jamf-Pro) lookup can find Macs by serial number.
 
+Tested in 1.5 on an iPad Pro (A12X/A12Z) in recovery mode: DFU Button detected it, with its serial number, on the right port. **DFU Mode** took it to DFU mode, and **Restart** started it up normally. The recovery panel hasn't been tested with a Mac yet.
+
 ## Settings and updates
 
 **DFU Button → Settings…** (⌘,) has two tabs:

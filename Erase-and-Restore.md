@@ -99,7 +99,7 @@ Every restore writes a log to `~/Library/Logs/DFU Button/Restore <date> at <time
   - an iPad (iPad8,11) from a local IPSW, in 1.4;
   - the same iPad with **Latest iPadOS from Apple**, downloaded by Apple Configurator, in 1.4.1;
   - a Mac (Mac14,9, M2 Pro) from a macOS IPSW downloaded with Mist, in 1.4.
-- **Tested in 1.5, so far:** looking up the signed release for an iPad and a Mac, and stopping and resuming the download of the 11 GB iPadOS file, at about 100 MB/s.
+- **Tested in 1.5, so far:** looking up the signed release for an iPad and a Mac, and stopping and resuming the download of the 11 GB iPadOS file, at about 100 MB/s. The [recovery panel](Usage#the-recovery-panel) has been tested, apart from Erase and Restore.
 - **Not yet tested:**
   - a full restore from a file DFU Button downloaded;
   - reconnecting when a connection is slow;
