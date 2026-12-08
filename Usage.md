@@ -71,7 +71,9 @@ Tested in 1.5 on an iPad Pro (A12X/A12Z) in recovery mode: DFU Button detected i
 ## Settings and updates
 
 **DFU Button → Settings…** (⌘,) has two tabs:
-- **General:** **Check for updates automatically**. When this is on, DFU Button asks GitHub once a day whether there's a newer release. If there is, a banner appears at the top of the window, with a link to the release. **Check Now**, or **DFU Button → Check for Updates…**, checks straight away.
+- **General:**
+  - **Check for updates automatically**. When this is on, DFU Button asks GitHub once a day whether there's a newer release. If there is, a banner appears at the top of the window, with a link to the release. **Check Now**, or **DFU Button → Check for Updates…**, checks straight away.
+  - **Downloaded software**: where DFU Button keeps the software it [downloads](Erase-and-Restore#where-its-kept) for Erase and Restore. The default is `~/Downloads/DFU Button`. **Choose…** picks another folder, **Show in Finder** opens it, and **Use Default** goes back.
 - **Jamf Pro:** the server and API client for the [Jamf Pro](Jamf-Pro) lookup.
 
 After a restore finishes or fails, DFU Button posts a **notification**, so you can leave it running in the background. macOS asks once whether to allow notifications.

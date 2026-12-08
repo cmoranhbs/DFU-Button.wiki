@@ -21,7 +21,7 @@
    - ***OS*, downloaded by DFU Button** (the default, when the lookup worked): DFU Button downloads the software from Apple before anything is erased. See [below](#when-dfu-button-downloads-the-software).
      - When Apple signs more than one version, as it does for Macs, a **menu** under this choice lists them all, newest first, grouped by major version, e.g. macOS 27, 26, 15. The newest is selected and marked **Latest**. Older versions erase the device the same way.
      - When Apple signs only one, as it usually does for iPads, the version is shown on its own.
-     - Each version shows its build and size, or **Downloaded** if it's already in **Downloads › DFU Button** from an earlier restore.
+     - Each version shows its build and size, or **Downloaded** if it's already in the [download folder](#where-its-kept) from an earlier restore.
    - **Latest *OS* from Apple**: Apple Configurator downloads it during the restore, if it isn't cached (several GB).
    - **An IPSW file on this Mac**: click **Choose IPSW…** and pick the file.
 4. Click **Erase and Restore**, and confirm with **Touch ID** (or your password). (Before that, **Cancel** closes the sheet.)
@@ -38,8 +38,16 @@
 - **Slow connections:** if a connection stays under 2 MB/s for 20 seconds, DFU Button drops it and connects again. In testing, one connection to Apple's servers ran at about 200 KB/s, and a fresh one at about 100 MB/s.
 - **Checking:** before the restore, the whole file is checked against its SHA-256 checksum. If it doesn't match, the file is deleted and nothing is erased.
 - **Stopping:** **Stop Download** stops it, with nothing erased. The next attempt picks up where it stopped.
-- **Where it's kept:** `~/Downloads/DFU Button`. The file stays there for the next device of the same model; **Help → Show Downloaded Software** opens the folder. Delete the files when you no longer need them: a macOS IPSW is about 20–25 GB, an iPadOS one about 10 GB.
-- **First use:** macOS may ask whether DFU Button can use your **Downloads** folder.
+- **Where it's kept:** `~/Downloads/DFU Button`, unless you choose another folder. The file stays there for the next device of the same model; **Help → Show Downloaded Software** opens the folder. Delete the files when you no longer need them: a macOS IPSW is about 20–25 GB, an iPadOS one about 10 GB.
+- **First use:** macOS may ask whether DFU Button can use your **Downloads** folder, or the folder you chose.
+
+### Where it's kept
+
+To keep downloads somewhere else, such as an external disk with more room, open **DFU Button → Settings → General** and click **Choose…** under **Downloaded software**. **Show in Finder** opens the folder, and **Use Default** goes back to `~/Downloads/DFU Button`.
+
+- Each download uses the folder that was set when it started. Changing the setting during a download doesn't move it.
+- Files already downloaded stay where they are. To keep using them, move them to the new folder: DFU Button finds them there by name, and checks them again before each restore.
+- If the folder you chose is missing, for example because its disk isn't connected, the restore stops before anything is erased. DFU Button doesn't create the folder somewhere else.
 - **Sleep:** the Mac is kept awake while a download or restore is running.
 
 The checksum catches damaged downloads. What protects you from a tampered file is the restore itself: a device only accepts software that Apple has signed for it.
@@ -93,8 +101,9 @@ Every restore writes a log to `~/Library/Logs/DFU Button/Restore <date> at <time
 | **The download is very slow** (Apple Configurator downloading) | Downloads from Apple occasionally land on a slow connection: in one test, about 200 KB/s, against about 100 MB/s on a fresh connection. Choose **downloaded by DFU Button** instead, which reconnects when a connection is slow, or use an IPSW file. |
 | **"The download from Apple isn't making progress"** | Six connections in a row added nothing. Check the network, then try again; it resumes where it stopped. |
 | **"The download was damaged: its checksum doesn't match Apple's"** | The file was deleted, and nothing was erased. Try again to download it afresh. |
-| **"There isn't enough free space to download …"** | Free up space on the disk with your home folder. It needs the rest of the download plus 2 GB. |
-| **"DFU Button couldn't save to Downloads › DFU Button"** | Allow DFU Button to use the Downloads folder: **System Settings → Privacy & Security → Files and Folders**. |
+| **"There isn't enough free space to download …"** | Free up space on the disk with the download folder, or [choose a folder](#where-its-kept) on another disk. It needs the rest of the download plus 2 GB. |
+| **"The download folder, …, isn't available"** | The folder chosen in **Settings → General** is missing. Connect its disk, or choose another folder. Nothing was erased. |
+| **"DFU Button couldn't save to …"** | Allow DFU Button to use the Downloads folder, or the folder you chose: **System Settings → Privacy & Security → Files and Folders**. |
 | **No "downloaded by DFU Button" option** | The lookup didn't work: you're offline, ipsw.me didn't answer, or the model isn't listed. The other two options still work. |
 | **"Restore failed: …"** | The message comes from Apple Configurator. Open the log (**Show Log**) for the full output. The device usually stays in DFU or recovery, so you can retry. |
 | **"Couldn't load IPSW at path: …"** | The file is incomplete, not for this model, or no longer signed. Download it again for the right model. |

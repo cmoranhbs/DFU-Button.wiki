@@ -13,8 +13,8 @@ osascript -e 'quit app "DFU Button"' 2>/dev/null; sudo launchctl bootout system/
 | `osascript -e 'quit app "DFU Button"'` | Quits the app if it's open |
 | `sudo launchctl bootout system/io.github.cmoranhbs.DFUButton.daemon` | Stops and unloads the privileged helper |
 | `sudo rm -rf "/Applications/DFU Button.app"` | Deletes the app, including the helper inside it. This is **permanent**, not moved to the Trash. |
-| `defaults delete io.github.cmoranhbs.DFUButton` | Deletes its preferences: the window position, whether you've seen the setup checklist, the update-check setting, and the Jamf Pro server and client ID. |
-| `rm -rf ~/Library/Logs/"DFU Button" ~/Downloads/"DFU Button"` | Deletes the [restore logs](Erase-and-Restore#logs), and the IPSW files DFU Button [downloaded](Erase-and-Restore#when-dfu-button-downloads-the-software). These can be many GB. Leave out `~/Downloads/"DFU Button"` to keep them. |
+| `defaults delete io.github.cmoranhbs.DFUButton` | Deletes its preferences: the window position, whether you've seen the setup checklist, the update-check setting, the download folder setting, and the Jamf Pro server and client ID. |
+| `rm -rf ~/Library/Logs/"DFU Button" ~/Downloads/"DFU Button"` | Deletes the [restore logs](Erase-and-Restore#logs), and the IPSW files DFU Button [downloaded](Erase-and-Restore#when-dfu-button-downloads-the-software). These can be many GB. Leave out `~/Downloads/"DFU Button"` to keep them. If you [chose another download folder](Erase-and-Restore#where-its-kept), this doesn't touch it: delete its IPSW files yourself. |
 | `security delete-generic-password -s io.github.cmoranhbs.DFUButton.JamfPro` | Deletes the [Jamf Pro](Jamf-Pro) client secret from your login keychain, if you saved one |
 
 That's everything. DFU Button doesn't install anything else: no files in `/Library`, no kernel extensions. Outside the app bundle, it only keeps its preferences, logs, downloaded software and keychain item.
