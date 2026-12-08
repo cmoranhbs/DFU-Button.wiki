@@ -55,6 +55,7 @@ Times from testing, on a fast connection:
 | Mac (Mac14,9, M2 Pro) | macOS IPSW from Mist | Waiting for the device → Installing System | about 12½ min |
 | iPad (iPad8,11), from recovery mode | iPadOS 27.2.1, **downloaded by DFU Button** (11 GB) | DFU Button's download and check → Waiting for the device → Installing iPadOS | about 13½ min: 6 min to download (with 7 reconnects), 7 min to install |
 | Mac (Mac14,9, M2 Pro), from DFU | macOS 27.2.1, **downloaded by DFU Button** (25.6 GB) | DFU Button's download and check → Waiting for the device → Installing System | about 21 min: 8 min to download, 12½ min to install |
+| Mac (Mac14,9, M2 Pro), from DFU, **to an older version** | macOS 26.6.2, picked from the menu, **downloaded by DFU Button** (19.8 GB) | DFU Button's download and check → Waiting for the device → Installing System | about 18 min: 7 min to download, 11 min to install |
 
 What the progress bar shows:
 - **Downloading:** a real percentage, updated continuously, up to 99%.
@@ -107,4 +108,5 @@ Every restore writes a log to `~/Library/Logs/DFU Button/Restore <date> at <time
 - **Tested in 1.5:**
   - the iPad, restored **from recovery mode** with iPadOS **downloaded by DFU Button**. Apple's server was slow at first, and DFU Button reconnected 7 times before it got a fast connection, keeping what it had each time.
   - the MacBook Pro (Mac14,9), restored from DFU mode with macOS **downloaded by DFU Button**;
+  - in 1.5.1, the same MacBook Pro restored from macOS 27.2.1 **to an older version, macOS 26.6.2**, picked from the menu;
   - stopping and resuming a download.
