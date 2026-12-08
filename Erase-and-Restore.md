@@ -50,6 +50,8 @@ Times from testing, on a fast connection:
 | iPad (iPad8,11) | IPSW file on this Mac | Waiting for the device → Installing iPadOS | about 7 min |
 | iPad (iPad8,11) | Latest iPadOS from Apple | Waiting for the device → **Downloading** → **Unzipping** → **Installing** iPadOS | about 9 min |
 | Mac (Mac14,9, M2 Pro) | macOS IPSW from Mist | Waiting for the device → Installing System | about 12½ min |
+| iPad (iPad8,11), from recovery mode | iPadOS 27.2.1, **downloaded by DFU Button** (11 GB) | DFU Button's download and check → Waiting for the device → Installing iPadOS | about 13½ min: 6 min to download (with 7 reconnects), 7 min to install |
+| Mac (Mac14,9, M2 Pro), from DFU | macOS 27.2.1, **downloaded by DFU Button** (25.6 GB) | DFU Button's download and check → Waiting for the device → Installing System | about 21 min: 8 min to download, 12½ min to install |
 
 What the progress bar shows:
 - **Downloading:** a real percentage, updated continuously, up to 99%.
@@ -99,8 +101,7 @@ Every restore writes a log to `~/Library/Logs/DFU Button/Restore <date> at <time
   - an iPad (iPad8,11) from a local IPSW, in 1.4;
   - the same iPad with **Latest iPadOS from Apple**, downloaded by Apple Configurator, in 1.4.1;
   - a Mac (Mac14,9, M2 Pro) from a macOS IPSW downloaded with Mist, in 1.4.
-- **Tested in 1.5, so far:** looking up the signed release for an iPad and a Mac, and stopping and resuming the download of the 11 GB iPadOS file, at about 100 MB/s. The [recovery panel](Usage#the-recovery-panel) has been tested, apart from Erase and Restore.
-- **Not yet tested:**
-  - a full restore from a file DFU Button downloaded;
-  - reconnecting when a connection is slow;
-  - restoring a device that's in recovery mode.
+- **Tested in 1.5:**
+  - the iPad, restored **from recovery mode** with iPadOS **downloaded by DFU Button**. Apple's server was slow at first, and DFU Button reconnected 7 times before it got a fast connection, keeping what it had each time.
+  - the MacBook Pro (Mac14,9), restored from DFU mode with macOS **downloaded by DFU Button**;
+  - stopping and resuming a download.
