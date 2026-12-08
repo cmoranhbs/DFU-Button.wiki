@@ -16,13 +16,16 @@
 ## Steps
 
 1. Put the device into DFU with the **DFU** button. Its row then shows **In DFU mode**. A device that's already in recovery mode can be restored from there.
-2. Click **Erase and Restore…**. First, DFU Button checks that Apple Configurator sees **exactly that device**, by matching its ECID. If it doesn't, nothing happens, and the window tells you why. Then it looks up the newest release Apple is signing for that model.
+2. Click **Erase and Restore…**. First, DFU Button checks that Apple Configurator sees **exactly that device**, by matching its ECID. If it doesn't, nothing happens, and the window tells you why. Then it looks up the releases Apple is signing for that model.
 3. The confirmation sheet shows the device's model, port and chip. Under **Software**, choose:
-   - ***OS* *version*, downloaded by DFU Button** (the default, when the lookup worked): DFU Button downloads the signed release from Apple before anything is erased. See [below](#when-dfu-button-downloads-the-software). The size is shown, or **already downloaded** if it's in **Downloads › DFU Button** from an earlier restore.
+   - ***OS*, downloaded by DFU Button** (the default, when the lookup worked): DFU Button downloads the software from Apple before anything is erased. See [below](#when-dfu-button-downloads-the-software).
+     - When Apple signs more than one version, as it does for Macs, a **menu** under this choice lists them all, newest first, grouped by major version, e.g. macOS 27, 26, 15. The newest is selected and marked **Latest**. Older versions erase the device the same way.
+     - When Apple signs only one, as it usually does for iPads, the version is shown on its own.
+     - Each version shows its build and size, or **Downloaded** if it's already in **Downloads › DFU Button** from an earlier restore.
    - **Latest *OS* from Apple**: Apple Configurator downloads it during the restore, if it isn't cached (several GB).
    - **An IPSW file on this Mac**: click **Choose IPSW…** and pick the file.
-4. Click **Erase and Restore**. A **10-second countdown** starts, and the only button is **Stop**: click it, or press Return or Escape, to change your mind. (Before the countdown, **Cancel** closes the sheet.)
-5. At zero, confirm with **Touch ID** (or your password).
+4. Click **Erase and Restore**, and confirm with **Touch ID** (or your password). (Before that, **Cancel** closes the sheet.)
+5. A **10-second countdown** starts, and the only button is **Stop**: click it, or press Return or Escape, to change your mind. At zero, the restore starts without another prompt, so you can walk away.
 6. If DFU Button is downloading the software, the window shows the download first, then Apple Configurator's progress, step by step. **Keep the cable connected.** See [How long it takes](#how-long-it-takes).
 7. When it's done, or if it fails, you get a notification.
 
@@ -30,7 +33,7 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/cmoranhbs/DFU-Button/main/docs/download-progress.png" width="360" alt="Downloading iPadOS before the restore"></p>
 
-- **Where the file comes from:** [ipsw.me](https://ipsw.me) lists the releases Apple is still signing for the model, with each file's size and SHA-256 checksum. DFU Button takes the newest one. It only downloads files on Apple's own servers (`apple.com` or `cdn-apple.com`), over HTTPS.
+- **Where the file comes from:** [ipsw.me](https://ipsw.me) lists the releases Apple is still signing for the model, with each file's size and SHA-256 checksum. You choose the version (the newest, by default). DFU Button only downloads files on Apple's own servers (`apple.com` or `cdn-apple.com`), over HTTPS.
 - **Dropped connections:** the download resumes where it stopped.
 - **Slow connections:** if a connection stays under 2 MB/s for 20 seconds, DFU Button drops it and connects again. In testing, one connection to Apple's servers ran at about 200 KB/s, and a fresh one at about 100 MB/s.
 - **Checking:** before the restore, the whole file is checked against its SHA-256 checksum. If it doesn't match, the file is deleted and nothing is erased.

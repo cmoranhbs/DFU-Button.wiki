@@ -40,13 +40,14 @@ A device in **recovery mode** gets its own panel too. If you use Jamf Pro, the w
 - **Host:** Apple Silicon Mac, macOS 14 or later. Developed and tested on macOS 27.
 - **Targets tested:** Apple Silicon Macs and a USB-C iPad Pro (A12X/A12Z).
 - It relies on a **private Apple interface**, the same one [macvdmtool](https://github.com/AsahiLinux/macvdmtool) uses, so a future macOS update could break it.
-- **Current version:** [1.5](https://github.com/cmoranhbs/DFU-Button/releases/latest). It adds:
+- **Current version:** [1.5.1](https://github.com/cmoranhbs/DFU-Button/releases/latest). It asks for Touch ID before the restore countdown, and lets you choose any version Apple signs for DFU Button's download (dozens for Macs).
+- **1.5** added:
   - recovery mode detection, with its own panel;
   - DFU Button [downloading the signed IPSW](Erase-and-Restore#when-dfu-button-downloads-the-software) itself, with resume and a checksum check;
   - a notification when a restore finishes;
   - a read-only [Jamf Pro](Jamf-Pro) lookup;
   - an update check.
-- **Earlier versions:** 1.4 added [Erase and Restore](Erase-and-Restore) and the setup checklist. 1.4.1 made restore progress clearer.
+- **Before that:** 1.4 added [Erase and Restore](Erase-and-Restore) and the setup checklist. 1.4.1 made restore progress clearer.
 
 ## License
 

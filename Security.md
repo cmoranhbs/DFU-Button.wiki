@@ -46,8 +46,8 @@ Each release lists the DMG's SHA-256.
 
 Erase and Restore runs Apple Configurator's `cfgutil` as **you**, not as root, so it doesn't use the privileged helper. Before it erases anything, it:
 - checks that Apple Configurator sees the exact device (by ECID) you selected;
-- shows a **10-second countdown** you can stop;
-- asks for **Touch ID** (or your password).
+- asks for **Touch ID** (or your password);
+- then shows a **10-second countdown** you can stop. At zero, the restore starts.
 
 `cfgutil` is run from inside the installed Apple Configurator app, with the ECID and IPSW path passed as separate arguments, not through a shell.
 

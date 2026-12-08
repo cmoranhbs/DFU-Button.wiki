@@ -45,7 +45,7 @@ When the selected device is in DFU mode (USB ID `05AC:1227`, "Apple Mobile Devic
 
 - **Open Apple Configurator**: launches Apple Configurator, where the device shows up as **DFU**. There you can **Revive** it (reinstall firmware, keep data) or **Restore** it (erase and reinstall). If Apple Configurator isn't installed, this button reads **Get Apple Configurator** and opens the Mac App Store.
 - **Exit DFU and Restart the iPad** (or Mac): sends the reboot message to **that device's port only**, so it starts up normally. Other connected devices aren't touched. This also asks for Touch ID.
-- **Erase and Restore…**: wipes the device and installs a fresh OS, from Apple or an IPSW file, after a 10-second countdown and Touch ID. It needs Apple Configurator. See [Erase and Restore](Erase-and-Restore).
+- **Erase and Restore…**: wipes the device and installs a fresh OS, from Apple or an IPSW file, after Touch ID and a 10-second countdown. It needs Apple Configurator. See [Erase and Restore](Erase-and-Restore).
 
 DFU Button links a DFU device to its USB-C port through macOS's USB controller, so it knows exactly which device to restart. If that link can't be made and more than one device is connected, the row reads **Which one?** and **Exit DFU** is disabled. Unplug the devices you're not working on, and it becomes available.
 
