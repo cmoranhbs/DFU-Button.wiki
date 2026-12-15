@@ -41,7 +41,7 @@ Your choice sticks until you pick another device or unplug it.
 
 <p align="center"><img src="https://raw.githubusercontent.com/cmoranhbs/DFU-Button/main/docs/dfu-panel.png" width="380" alt="DFU panel"></p>
 
-When the selected device is in DFU mode (USB ID `05AC:1227`, "Apple Mobile Device (DFU Mode)"), the window offers three options:
+When the selected device is in DFU mode (USB ID `05AC:1227`, "Apple Mobile Device (DFU Mode)", or `05AC:1881`, "Debug USB", on newer Macs such as the M5 Pro MacBook Pro), the window offers three options:
 
 - **Open Apple Configurator**: launches Apple Configurator, where the device shows up as **DFU**. There you can **Revive** it (reinstall firmware, keep data) or **Restore** it (erase and reinstall). If Apple Configurator isn't installed, this button reads **Get Apple Configurator** and opens the Mac App Store.
 - **Exit DFU and Restart the iPad** (or Mac): sends the reboot message to **that device's port only**, so it starts up normally. Other connected devices aren't touched. This also asks for Touch ID.
@@ -49,7 +49,7 @@ When the selected device is in DFU mode (USB ID `05AC:1227`, "Apple Mobile Devic
 
 DFU Button links a DFU device to its USB-C port through macOS's USB controller, so it knows exactly which device to restart. If that link can't be made and more than one device is connected, the row reads **Which one?** and **Exit DFU** is disabled. Unplug the devices you're not working on, and it becomes available.
 
-Hover over the row to see the chip ID from the device's DFU USB serial number, for example `chip 8027` for A12X/A12Z, `chip 8103` for M1 or `chip 8112` for M2.
+Hover over the row to see the chip ID from the device's DFU USB serial number, for example `chip 8027` for A12X/A12Z, `chip 8103` for M1 or `chip 8112` for M2. Macs that show Debug USB don't report it there, so DFU Button looks it up by model (e.g. `chip 6050` for the M5 Pro MacBook Pro).
 
 If you've set up [Jamf Pro](Jamf-Pro), a card under the buttons shows the device's Jamf Pro record: name, serial number, model, enrollment and Activation Lock status, with an **Open Record** link.
 

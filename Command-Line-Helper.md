@@ -8,7 +8,7 @@ H="/Applications/DFU Button.app/Contents/MacOS/dfu-helper"
 
 | Command | Root? | What it does |
 |---|---|---|
-| `"$H" list` | no | Lists every device on a USB-C port: `DEV: <port>\|<name>\|supported\|unsupported\|<reason>\|target\|dfu\|recovery\|<chip>\|<ecid>\|<serial>`, then `OK: <count>`. `target` marks the device `dfu` would use by default. `dfu` or `recovery` marks a device in that mode, with its chip ID and ECID; recovery mode adds the serial number. A DFU device that can't be linked to a port is listed as `DFU: <chip>\|<ecid>`. |
+| `"$H" list` | no | Lists every device on a USB-C port: `DEV: <port>\|<name>\|supported\|unsupported\|<reason>\|target\|dfu\|recovery\|debugusb\|<chip>\|<ecid>\|<serial>\|<location>`, then `OK: <count>`. `target` marks the device `dfu` would use by default. `dfu` or `recovery` marks a device in that mode, with its chip ID and ECID; recovery mode adds the serial number. `debugusb` marks Apple's Debug USB device (`05AC:1881`), which newer Macs show in DFU or recovery mode, with its USB location ID; see [How it works](How-It-Works#device-detection-no-root-needed). A DFU device that can't be linked to a port is listed as `DFU: <chip>\|<ecid>[\|<location>]`. |
 | `"$H" check-dfu [port]` | no | Which device `dfu` would use (`OK: <port>\|<name>`), or why it would refuse. Sends nothing. |
 | `"$H" check-reboot [port]` | no | The same for `reboot` |
 | `"$H" detect` | no | Prints `OK: <port>\|<name>` for the device `dfu` would use, e.g. `OK: Port-USB-C@1\|iPad`. If only unsupported devices are connected, it prints `ERR: Studio Display on Port-USB-C@2 is not supported: …`. Exit code 0 if a supported device is found. |
@@ -19,21 +19,27 @@ H="/Applications/DFU Button.app/Contents/MacOS/dfu-helper"
 Example `list` output with an iPad, and a Mac in DFU mode:
 
 ```
-DEV: Port-USB-C@1|iPad|supported||target||||
-DEV: Port-USB-C@2|Apple device|supported|||dfu|8112|1A2B3C4D5E6F|
+DEV: Port-USB-C@1|iPad|supported||target|||||
+DEV: Port-USB-C@2|Apple device|supported|||dfu|8112|1A2B3C4D5E6F||
 OK: 2
 ```
 
 And an iPad in recovery mode:
 
 ```
-DEV: Port-USB-C@1|Apple device|supported||target|recovery|8027|1A2B3C4D5E6F|DMPXXXXXXXXX
+DEV: Port-USB-C@1|Apple device|supported||target|recovery|8027|1A2B3C4D5E6F|DMPXXXXXXXXX|
+```
+
+A MacBook Pro with M5 Pro in DFU mode, which shows Apple's Debug USB device instead. The app asks Apple Configurator which mode it's in:
+
+```
+DEV: Port-USB-C@2|Macintosh|supported||target|debugusb||||17825792
 ```
 
 And with a Studio Display:
 
 ```
-DEV: Port-USB-C@2|Studio Display|unsupported|accessories can't be put into DFU mode|||||
+DEV: Port-USB-C@2|Studio Display|unsupported|accessories can't be put into DFU mode||||||
 ```
 
 Port names are the ones `list` prints, like `Port-USB-C@1`. Quote them if they contain spaces.
