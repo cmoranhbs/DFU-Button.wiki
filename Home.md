@@ -40,7 +40,7 @@ A device in **recovery mode** gets its own panel too. If you use Jamf Pro, the w
 - **Host:** Apple Silicon Mac, macOS 14 or later. Developed and tested on macOS 27.
 - **Targets tested:** Apple Silicon Macs and a USB-C iPad Pro (A12X/A12Z).
 - It relies on a **private Apple interface**, the same one [macvdmtool](https://github.com/AsahiLinux/macvdmtool) uses, so a future macOS update could break it.
-- **Current version:** [1.5.2](https://github.com/cmoranhbs/DFU-Button/releases/latest). It lets you choose where DFU Button keeps the software it downloads, in **Settings → General**. Since 1.5.1, it asks for Touch ID before the restore countdown, and lets you choose any version Apple signs for DFU Button's download (dozens for Macs).
+- **Current version:** [1.5.3](https://github.com/cmoranhbs/DFU-Button/releases/latest). It detects DFU mode on newer Macs that show Apple's Debug USB device, such as the MacBook Pro with M5 Pro, and when Jamf Pro doesn't know a device, shows its model, chip, ECID and UDID. 1.5.2 added the download folder setting in **Settings → General**.
 - **1.5** added:
   - recovery mode detection, with its own panel;
   - DFU Button [downloading the signed IPSW](Erase-and-Restore#when-dfu-button-downloads-the-software) itself, with resume and a checksum check;

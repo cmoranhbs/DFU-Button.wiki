@@ -66,6 +66,7 @@ Times from testing, on a fast connection:
 | iPad (iPad8,11), from recovery mode | iPadOS 27.2.1, **downloaded by DFU Button** (11 GB) | DFU Button's download and check → Waiting for the device → Installing iPadOS | about 13½ min: 6 min to download (with 7 reconnects), 7 min to install |
 | Mac (Mac14,9, M2 Pro), from DFU | macOS 27.2.1, **downloaded by DFU Button** (25.6 GB) | DFU Button's download and check → Waiting for the device → Installing System | about 21 min: 8 min to download, 12½ min to install |
 | Mac (Mac14,9, M2 Pro), from DFU, **to an older version** | macOS 26.6.2, picked from the menu, **downloaded by DFU Button** (19.8 GB) | DFU Button's download and check → Waiting for the device → Installing System | about 18 min: 7 min to download, 11 min to install |
+| MacBook Pro (Mac17,12, M5 Pro), from DFU | macOS 27.2.1, **downloaded by DFU Button** (20.9 GB) | DFU Button's download and check → Waiting for the device → Installing System | about 18 min: 6½ min to download and check, 11½ min to install |
 
 What the progress bar shows:
 - **Downloading:** a real percentage, updated continuously, up to 99%.
