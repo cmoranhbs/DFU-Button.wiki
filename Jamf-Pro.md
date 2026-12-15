@@ -75,7 +75,7 @@ The access token is kept in memory only, and replaced when it expires.
 | **Jamf Pro didn't accept the client ID and secret.** | Check the client ID, generate a new secret, and click **Save and Test** again. Check that the API client is turned on. |
 | **The Jamf Pro API client needs the Read Mobile Devices and Read Computers privileges.** | Add those privileges to the client's API role. |
 | **This server doesn't offer Jamf Pro API clients** | The server is older than Jamf Pro 10.49, or the address is wrong. |
-| **Not found in Jamf Pro by its UDID.** | Jamf Pro has no device with that UDID. For a device in recovery mode, DFU Button also searches by serial number. |
+| **Not found in Jamf Pro by its UDID.** | Jamf Pro has no device with that UDID. For a device in recovery mode, DFU Button also searches by serial number. The card then shows what DFU Button knows about the device, so you can search Jamf Pro by hand: its model name and identifier (e.g. MacBook Pro (16-inch PROLED XDR, M5 Pro) · Mac17,12), its serial number when recovery mode reports it (DFU mode doesn't), and its chip, ECID, UDID and port. |
 | **Couldn't reach Jamf Pro: …** | Check the server address and the network. |
 
 ## Status
